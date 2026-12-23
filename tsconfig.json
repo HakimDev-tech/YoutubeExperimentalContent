@@ -13,7 +13,14 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "forceConsistentCasingInFileNames": true,
-    "types": ["node"]
+    "types": ["node"],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@/engine": ["src/engine/index.ts"],
+      "@/engine/*": ["src/engine/*"],
+      "@/design-system/*": ["src/design-system/*"]
+    }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "remotion.config.ts"]
 }
