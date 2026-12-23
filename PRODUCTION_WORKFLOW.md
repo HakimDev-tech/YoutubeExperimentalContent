@@ -21,7 +21,7 @@ This checklist governs the path from an editorial brief to an approved and sched
 
 ## 3. Generate the episode workspace
 ```bash
-npm run new:ep -- --slug="episode-topic" --pillar="ai" --format="both"
+pnpm run new:ep --slug="episode-topic" --pillar="ai" --format="both"
 ```
 - [ ] Inspect existing episode patterns before generating code.
 - [ ] Confirm date, ISO week and slug.
@@ -49,31 +49,34 @@ npm run new:ep -- --slug="episode-topic" --pillar="ai" --format="both"
 
 ## 6. Unified content build (audio + video)
 
-Every asset has one production config in `audio/pocket-tts/configs/<asset-id>.json`. It owns narration segments, voice settings, audio output/timing paths and Remotion render formats. Build the audio master and the matching video from that one config:
+Every asset has one production config in `audio/pocket-tts/configs/<asset-id>.json`. It owns narration segments, voice settings, audio output/timing paths and Remotion render formats. Build the audio master and matching video from that one config:
 
 ```bash
 # One asset: draft render (720p)
-npm run content:build -- --asset 2026-12-23_ai-agent-architecture
+pnpm run content:build --asset 2026-12-23_ai-agent-architecture
 
 # One asset: final render (1080p)
-npm run content:build -- --asset 2026-12-23_ai-agent-architecture --quality master
+pnpm run content:build --asset 2026-12-23_ai-agent-architecture --quality master
 
 # All seven Week 01 assets
-npm run content:build:all -- --quality master
+pnpm run content:build:all --quality master
 
 # Regenerate audio even if a current WAV/timing pair exists
-npm run content:build -- --asset 2026-12-23_ai-agent-architecture --quality master --force-audio
+pnpm run content:build --asset 2026-12-23_ai-agent-architecture --quality master --force-audio
 
-# Preview the commands without running them
-npm run content:build -- --asset 2026-12-23_ai-agent-architecture --dry-run
+# Preview all planned commands without running them
+pnpm run content:build:all --quality master --dry-run
 ```
 
-- [ ] The command generates Pocket TTS audio only when the WAV or timing manifest is missing or older than its config/builder; use `--force-audio` to regenerate.
-- [ ] Remotion then renders each configured format; long-form defaults to 16:9 and Shorts to 9:16.
+Do not add a standalone `--` before options when using pnpm scripts. The unified builder calls Remotion through `pnpm exec`.
+
+- [ ] Audio is regenerated when either WAV/timing is missing, empty, or older than its config/builder; use `--force-audio` to regenerate.
+- [ ] Batch mode attempts every configured asset and reports a final failure summary instead of stopping at the first failed asset.
+- [ ] Remotion renders each configured format; long-form defaults to 16:9 and Shorts to 9:16.
 - [ ] Draft is 720p; master defaults to 1080p. Use `--resolution=4k` with master for 4K.
 - [ ] WAV masters and MP4 renders remain local and Git-ignored. Timing manifests and production configs are versioned.
 - [ ] Review the complete audio/video render, captions, framing and sync before approval. A successful render is not editorial approval.
-- [ ] For manual low-level audio-only work, `npm run audio:build -- --asset <asset-id>` remains available.
+- [ ] For manual low-level audio-only work: `pnpm run audio:build --asset <asset-id>`.
 
 ## 7. Director audit
 1. **Editorial truth:** concrete problem, verifiable claims, real engineering trade-off, useful without creator context.
