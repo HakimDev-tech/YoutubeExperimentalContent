@@ -15,7 +15,7 @@
 
 **Complete voice-over:**
 
-“A feature can work perfectly and still be useless. Imagine a tool that detects silence with impressive precision—but gives you no way to review the cuts, adjust the result, or use it in your existing workflow. The detection works. The product doesn't solve the whole job. A product is not a list of capabilities. It's a path from a user's problem to an outcome they can actually use. When you build your next feature, ask one question: what can the user do after this that they couldn't do before? And that's how a feature can work perfectly and still be useless.”
+“A feature can work perfectly and still be useless. Imagine a tool that detects silence but gives you no way to review the cuts, fix mistakes, or use the result in your workflow. The feature works. The job remains unfinished. A product connects a real problem to an outcome someone can use. Before adding another capability, ask: what can the user do now that they couldn't do before? And that's how a feature can work perfectly and still be useless.”
 
 **Description:**
 
