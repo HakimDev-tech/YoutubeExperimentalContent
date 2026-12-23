@@ -100,7 +100,7 @@ const registryPath = path.join(root, "src", "lib", "registry.ts");
 let registry = await fs.readFile(registryPath, "utf8");
 const monthKey = month.replace("-", "");
 const registryImport = `import {episodes as episodes${monthKey}} from "../content/${month}";`;
-if (!registry.includes(registryImport)) registry += `\n${registryImport}\n`;
+if (!registry.includes(`month: "${month}"`) && !registry.includes(registryImport)) registry += `\n${registryImport}\n`;
 const registryArray = registry.match(/export const monthRegistries\s*:\s*MonthRegistry\[\]\s*=\s*\[([\s\S]*?)\];/);
 const registryEntries = registryArray ? registryArray[1].split(/,(?![^{}]*\})/).map((x) => x.trim()).filter(Boolean) : [];
 const entry = `{month: "${month}", episodes: episodes${monthKey}}`;
