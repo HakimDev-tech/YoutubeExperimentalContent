@@ -1,1 +1,7 @@
-Public assets for REST vs Event-Driven APIs: When to Stop Waiting. Place final narration at `voiceover.mp3` and approved captions at `captions.json`.
+# REST vs Event-Driven APIs
+
+Public Week 01 assets. Store the approved narration master as voice.wav and approved captions as captions.json.
+
+Generate locally with: python3 audio/pocket-tts/build_audio.py --asset 2026-12-30_rest-vs-event-driven-apis
+
+Generated WAVs are intentionally not committed. See audio/pocket-tts/README.md for requirements and QA.

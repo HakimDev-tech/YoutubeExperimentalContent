@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-29_why-ai-agents-loop-forever",
+  "title": "Why AI Agents Loop Forever",
+  "format": "short",
+  "voice": "alba",
+  "quantize": true,
+  "sample_rate": 48000,
+  "channels": 1,
+  "sample_format": "s16",
+  "target_lufs": -16,
+  "true_peak_dbtp": -2,
+  "min_duration_seconds": 30,
+  "max_duration_seconds": 45,
+  "public_audio": "public/content/2026-12/W52/2026-12-29_why-ai-agents-loop-forever/voice.wav",
+  "timing_output": "src/content/2026-12/W52/2026-12-29_why-ai-agents-loop-forever/timing.generated.ts",
+  "segments": [
+    {
+      "key": "hook",
+      "pad_seconds": 0.12,
+      "text": "An agent can loop forever."
+    },
+    {
+      "key": "mechanism",
+      "pad_seconds": 0.18,
+      "text": "An AI agent can fail by calling the same tool again after the same failure."
+    },
+    {
+      "key": "proof",
+      "pad_seconds": 0.18,
+      "text": "The failure is not that the model made one bad decision. It is that your system let the same failure repeat without a terminal state. Cap tool steps, classify permanent errors, and persist a failed or completed state."
+    },
+    {
+      "key": "loop",
+      "pad_seconds": 0.35,
+      "text": "And that's how an agent can loop forever."
+    }
+  ]
+}

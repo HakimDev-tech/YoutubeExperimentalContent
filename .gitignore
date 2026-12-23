@@ -17,3 +17,6 @@ public/content/**/*.mov
 public/content/**/*.m4a
 !public/content/**/README.md
 !public/content/**/.gitkeep
+
+# Pocket TTS intermediate audio (generated locally)
+audio/pocket-tts/work/

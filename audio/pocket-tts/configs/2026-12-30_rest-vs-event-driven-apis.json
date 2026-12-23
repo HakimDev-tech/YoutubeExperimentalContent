@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-30_rest-vs-event-driven-apis",
+  "title": "REST vs Event-Driven APIs",
+  "format": "short",
+  "voice": "alba",
+  "quantize": true,
+  "sample_rate": 48000,
+  "channels": 1,
+  "sample_format": "s16",
+  "target_lufs": -16,
+  "true_peak_dbtp": -2,
+  "min_duration_seconds": 30,
+  "max_duration_seconds": 45,
+  "public_audio": "public/content/2026-12/W52/2026-12-30_rest-vs-event-driven-apis/voice.wav",
+  "timing_output": "src/content/2026-12/W52/2026-12-30_rest-vs-event-driven-apis/timing.generated.ts",
+  "segments": [
+    {
+      "key": "hook",
+      "pad_seconds": 0.12,
+      "text": "Stop making HTTP wait for everything."
+    },
+    {
+      "key": "mechanism",
+      "pad_seconds": 0.18,
+      "text": "The decision comes down to whether the caller needs the result now."
+    },
+    {
+      "key": "proof",
+      "pad_seconds": 0.18,
+      "text": "If the caller needs an immediate answer, keep the request synchronous. If the work is slow, bursty, or independently recoverable, accept the request, persist a job, and publish an event. Return a job ID, not a fake promise that the work is already done."
+    },
+    {
+      "key": "loop",
+      "pad_seconds": 0.35,
+      "text": "So remember: stop making HTTP wait for everything."
+    }
+  ]
+}

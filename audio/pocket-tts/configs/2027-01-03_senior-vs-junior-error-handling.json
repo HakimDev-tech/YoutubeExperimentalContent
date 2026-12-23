@@ -1,0 +1,38 @@
+{
+  "id": "2027-01-03_senior-vs-junior-error-handling",
+  "title": "Senior vs Junior Error Handling",
+  "format": "short",
+  "voice": "alba",
+  "quantize": true,
+  "sample_rate": 48000,
+  "channels": 1,
+  "sample_format": "s16",
+  "target_lufs": -16,
+  "true_peak_dbtp": -2,
+  "min_duration_seconds": 30,
+  "max_duration_seconds": 45,
+  "public_audio": "public/content/2026-12/W52/2027-01-03_senior-vs-junior-error-handling/voice.wav",
+  "timing_output": "src/content/2026-12/W52/2027-01-03_senior-vs-junior-error-handling/timing.generated.ts",
+  "segments": [
+    {
+      "key": "hook",
+      "pad_seconds": 0.12,
+      "text": "A retry is not an error strategy."
+    },
+    {
+      "key": "mechanism",
+      "pad_seconds": 0.18,
+      "text": "A retry is not an error strategy unless you define when to stop and what happens next."
+    },
+    {
+      "key": "proof",
+      "pad_seconds": 0.18,
+      "text": "A junior implementation catches everything and retries. A robust implementation classifies failures. Retry transient errors with bounded exponential backoff. Fail fast on invalid input or forbidden actions. Route exhausted jobs to recovery and expose a terminal state. A retry is a policy, not a catch-all."
+    },
+    {
+      "key": "loop",
+      "pad_seconds": 0.35,
+      "text": "Remember this when you add retries: a retry is not an error strategy."
+    }
+  ]
+}

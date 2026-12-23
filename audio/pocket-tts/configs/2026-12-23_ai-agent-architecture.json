@@ -1,0 +1,43 @@
+{
+  "id": "2026-12-23_ai-agent-architecture",
+  "title": "How to Architect a Production AI Agent System",
+  "format": "long",
+  "voice": "alba",
+  "quantize": true,
+  "sample_rate": 48000,
+  "channels": 1,
+  "sample_format": "s16",
+  "target_lufs": -16,
+  "true_peak_dbtp": -2,
+  "min_duration_seconds": 210,
+  "max_duration_seconds": 270,
+  "public_audio": "public/content/2026-12/W52/2026-12-23_ai-agent-architecture/voice.wav",
+  "timing_output": "src/content/2026-12/W52/2026-12-23_ai-agent-architecture/timing.generated.ts",
+  "segments": [
+    {
+      "key": "act01",
+      "pad_seconds": 0.16,
+      "text": "Your AI agent worked perfectly in the demo. Then production gave it a malformed tool result, a timeout, and one repeated action. The agent kept calling the same tool, the request never reached a terminal state, and your API stayed busy. That is not an intelligence problem. It is a systems-design problem. A prompt cannot replace a queue, a runtime contract, or a failure policy. Let's build the architecture around those boundaries."
+    },
+    {
+      "key": "act02",
+      "pad_seconds": 0.16,
+      "text": "The naive version is one HTTP handler: receive a prompt, call the model, execute whatever tool it requests, append the result, and repeat until the model says it is done. Every failure now shares one place. A slow model call holds the request open. Invalid arguments reach your business logic. A retry can repeat an external side effect. And if the process restarts, the in-memory conversation disappears. The key mistake is coupling user traffic, agent reasoning, tool execution, and recovery into one synchronous loop."
+    },
+    {
+      "key": "act03",
+      "pad_seconds": 0.16,
+      "text": "Split the system into explicit stages. The API authenticates the caller, validates the request, persists a job, and returns an accepted response with a job identifier. A queue decouples that request from execution. A worker claims the job, loads durable state, and asks the model for the next action. Every tool call passes through a registry with a narrow permission boundary. Treat model output as untrusted input. Parse it with Zod before it reaches application code. Reject unknown fields where the contract requires it, enforce limits, and validate tool arguments again at the tool boundary. Give each job an idempotency key. Bound the number of tool steps, set timeouts, and make retries explicit. Transient failures can retry with backoff. Invalid input and permission failures should fail fast. Repeated side effects must be deduplicated. Persist each state transition and emit structured events so the system can be inspected after the request ends."
+    },
+    {
+      "key": "act04",
+      "pad_seconds": 0.16,
+      "text": "Here is the boundary that prevents a plausible model response from becoming an unsafe command. First, define the contract. The request is parsed before enqueueing. The job identifier is also the queue's deduplication key. That does not magically make every downstream action exactly-once, but it gives the worker a stable identity to enforce idempotency. In the worker, validate every tool payload again. Keep the loop bounded. Record a typed result for success or failure, and make terminal states explicit. Notice what the model does not control: permissions, retry count, timeout policy, queue identity, or whether a job is allowed to continue. Those are deterministic application rules. A retry policy also needs a maximum attempt count, exponential backoff and jitter. Record the error class and attempt number, not only a stack trace. That lets an operator distinguish a dependency outage from a bad request."
+    },
+    {
+      "key": "act05",
+      "pad_seconds": 0.35,
+      "text": "Production agents need boring guarantees: durable state, validated inputs, bounded execution, idempotent tools, classified errors, observable transitions, and a human approval gate for consequential actions. Use the model for ambiguity. Use your system for control. This is HK Labs. Build systems that fail predictably."
+    }
+  ]
+}

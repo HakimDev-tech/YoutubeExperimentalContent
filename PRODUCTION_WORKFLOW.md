@@ -56,6 +56,13 @@ npm run new:ep -- --slug="episode-topic" --pillar="ai" --format="both"
 - [ ] Review the entire master, including first/last frames, transitions and audio sync.
 - [ ] Confirm no placeholders, clipped text, visual dead zones or unsupported claims remain.
 
+## 6A. Voice-over generation (Week 01)
+- [ ] Generate narration with Pocket TTS alba using python3 audio/pocket-tts/build_audio.py --all.
+- [ ] Use 48 kHz mono PCM16 voice.wav masters; do not transcode to MP3 as an intermediate.
+- [ ] Confirm timing.generated.ts manifests are at 60 FPS and match FFprobe durations.
+- [ ] Listen to all seven masters and inspect EBU R128 reports before rendering.
+- [ ] Do not commit generated WAVs or audio/pocket-tts/work/; commit scripts, configs and timing manifests.
+
 ## 7. Director audit
 1. **Editorial truth:** concrete problem, verifiable claims, real engineering trade-off, useful without creator context.
 2. **Retention:** immediate hook, meaningful visual change every three seconds, purposeful camera/code/data-flow animation, bespoke two-second Short hooks and coherent loops.

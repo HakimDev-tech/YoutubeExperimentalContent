@@ -1,0 +1,38 @@
+{
+  "id": "2026-12-31_deterministic-ai-with-zod",
+  "title": "Make AI Output Deterministic with Zod",
+  "format": "short",
+  "voice": "alba",
+  "quantize": true,
+  "sample_rate": 48000,
+  "channels": 1,
+  "sample_format": "s16",
+  "target_lufs": -16,
+  "true_peak_dbtp": -2,
+  "min_duration_seconds": 30,
+  "max_duration_seconds": 45,
+  "public_audio": "public/content/2026-12/W52/2026-12-31_deterministic-ai-with-zod/voice.wav",
+  "timing_output": "src/content/2026-12/W52/2026-12-31_deterministic-ai-with-zod/timing.generated.ts",
+  "segments": [
+    {
+      "key": "hook",
+      "pad_seconds": 0.12,
+      "text": "Valid JSON can still break production."
+    },
+    {
+      "key": "mechanism",
+      "pad_seconds": 0.18,
+      "text": "Validate every model response before application code trusts its shape or values."
+    },
+    {
+      "key": "proof",
+      "pad_seconds": 0.18,
+      "text": "A model can return valid JSON with the wrong fields, invalid values, or a dangerous action. Define a Zod schema, parse at runtime, handle validation failure explicitly, and validate again at the tool boundary. Never treat a prompt as a type system."
+    },
+    {
+      "key": "loop",
+      "pad_seconds": 0.35,
+      "text": "That is why valid JSON can still break production."
+    }
+  ]
+}

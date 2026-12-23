@@ -1,0 +1,38 @@
+{
+  "id": "2027-01-02_event-driven-ai-architecture",
+  "title": "Event-Driven AI Architecture",
+  "format": "short",
+  "voice": "alba",
+  "quantize": true,
+  "sample_rate": 48000,
+  "channels": 1,
+  "sample_format": "s16",
+  "target_lufs": -16,
+  "true_peak_dbtp": -2,
+  "min_duration_seconds": 30,
+  "max_duration_seconds": 45,
+  "public_audio": "public/content/2026-12/W52/2027-01-02_event-driven-ai-architecture/voice.wav",
+  "timing_output": "src/content/2026-12/W52/2027-01-02_event-driven-ai-architecture/timing.generated.ts",
+  "segments": [
+    {
+      "key": "hook",
+      "pad_seconds": 0.12,
+      "text": "Stop building your agent as one function."
+    },
+    {
+      "key": "mechanism",
+      "pad_seconds": 0.18,
+      "text": "An event-driven agent starts with a durable job, a queue, and a bounded worker."
+    },
+    {
+      "key": "proof",
+      "pad_seconds": 0.18,
+      "text": "The API validates and persists a job. The queue decouples user traffic. A worker runs a bounded agent loop. A tool registry enforces permissions. An event store records every transition. Separate these responsibilities so failures have a place to land and recover."
+    },
+    {
+      "key": "loop",
+      "pad_seconds": 0.35,
+      "text": "And that's why you should stop building your agent as one function."
+    }
+  ]
+}

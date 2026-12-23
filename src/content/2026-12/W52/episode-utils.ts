@@ -5,7 +5,7 @@ import type {EpisodeCompositionProps} from "../../../lib/episode-types";
 import {episodeAsset} from "../../../lib/asset-path";
 
 export const episodePropsSchema=z.object({aspectRatio:z.enum(["16:9","9:16"]),voiceoverSrc:z.string().nullable().optional()});
-export const audioPath=(episodeId:string)=>episodeAsset({month:"2026-12",week:"W52",episodeId},"voiceover.mp3");
+export const audioPath=(episodeId:string)=>episodeAsset({month:"2026-12",week:"W52",episodeId},"voice.wav");
 export const createAudioMetadata=(episodeId:string,fallbackSeconds:number)=>async({props}:{props:EpisodeCompositionProps})=>{
   let durationInFrames=fallbackSeconds*60;
   let voiceoverSrc:string|null=null;
