@@ -1,6 +1,7 @@
-import { Config } from "@remotion/cli/config";
+import {Config} from "@remotion/cli/config";
 
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
-// Required for reliable local WebGL rendering with Remotion 4.x + React Three Fiber.
+Config.setCodec("h264");
+Config.setConcurrency(4);
 Config.setChromiumOpenGlRenderer("angle");
