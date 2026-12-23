@@ -14,7 +14,8 @@ if (episodePath.includes("..") || path.isAbsolute(episodePath) || episodePath.in
 const normalized = episodePath.replace(/^\/+|\/+$/g, "");
 const match = normalized.match(/^(\d{4}-\d{2})\/(W\d{2})\/(\d{4}-\d{2}-\d{2})_([a-z0-9-]+)$/);
 if (!match) throw new Error("Invalid episode path. Expected YYYY-MM/WXX/YYYY-MM-DD_slug.");
-const [, month, week, date, slug] = match;
+const date = match[3];
+const slug = match[4];
 const quality = args.quality ?? "master";
 const resolution = args.resolution ?? "1080p";
 if (!["draft", "master"].includes(quality)) throw new Error("quality must be draft or master.");
