@@ -86,13 +86,13 @@ export const CodeStudio: React.FC<CodeStudioProps> = ({
           const highlighted = highlightLines.includes(index + 1);
           const diffOpacity = mode === "diff" && added ? diffProgress : 1;
           return (
-            <div key={index} style={{opacity: diffOpacity, transform: mode === "diff" && added ? `translateY(${(1 - diffProgress) * 8}px)` : "none"}}>
+            <div key={index} style={{opacity: diffOpacity, maxHeight: mode === "diff" && added ? `${diffProgress * 1.55}em` : undefined, overflow: "hidden", transform: mode === "diff" && added ? `translateY(${(1 - diffProgress) * 8}px)` : "none"}}>
               <CodeRow line={line} index={index} focused={highlighted} dimmed={highlightLines.length > 0 && !highlighted} language={language}/>
             </div>
           );
         })}
         {mode === "diff" && fromCode.split("\n").filter((line) => !toCode.split("\n").includes(line)).map((line, index) => (
-          <div key={`removed-${index}`} style={{opacity: 1 - diffProgress, color: "#f7768e", textDecoration: "line-through", paddingLeft: 34, minHeight: "1.55em"}}>- {line}</div>
+          <div key={`removed-${index}`} style={{opacity: 1 - diffProgress, maxHeight: `${(1 - diffProgress) * 1.55}em`, overflow: "hidden", color: "#f7768e", textDecoration: "line-through", paddingLeft: 34, minHeight: "1.55em"}}>- {line}</div>
         ))}
         {cursorVisible ? <span style={{display: "inline-block", marginLeft: 34, width: 2, height: "1.1em", verticalAlign: "middle", background: "#7aa2f7"}}/> : null}
       </div>
