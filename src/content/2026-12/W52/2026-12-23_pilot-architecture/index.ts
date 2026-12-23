@@ -1,1 +1,16 @@
-import type {EpisodeDefinition} from "../../../../lib/episode-types";import {PilotArchitecture} from "./index";import {episodeMeta,calculateEpisodeMetadata} from "./schema";export const pilotArchitecture:EpisodeDefinition={id:"2026-12-23-pilot-architecture",title:episodeMeta.title,pillar:episodeMeta.pillar,week:"W52",component:PilotArchitecture,defaultProps:{aspectRatio:"16:9"},durationInFrames:episodeMeta.fallbackDurationInSeconds*episodeMeta.fps,fps:episodeMeta.fps,formats:[...episodeMeta.formats],calculateMetadata:calculateEpisodeMetadata};
+import type {EpisodeDefinition} from "../../../../lib/episode-types";
+import {PilotArchitecture} from "./index";
+import {episodeMeta, calculateEpisodeMetadata, episodeSchema} from "./schema";
+export const pilotArchitecture: EpisodeDefinition = {
+  id: "2026-12-23_pilot-architecture",
+  title: episodeMeta.title,
+  pillar: episodeMeta.pillar,
+  week: "W52",
+  component: PilotArchitecture,
+  defaultProps: {aspectRatio: "16:9"},
+  durationInFrames: episodeMeta.fallbackDurationInSeconds * episodeMeta.fps,
+  fps: episodeMeta.fps,
+  formats: [...episodeMeta.formats],
+  schema: episodeSchema,
+  calculateMetadata: calculateEpisodeMetadata,
+};
