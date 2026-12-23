@@ -3,6 +3,7 @@ import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from "remoti
 import {SpatialGrid} from "../../../../../design-system/primitives/SpatialGrid";
 import {N8nWorkflowNode} from "../../../../../design-system/tech-blocks/N8nWorkflowNode";
 import {TerminalWindow} from "../../../../../design-system/tech-blocks/TerminalWindow";
+import {DataFlowLink} from "../../../../../design-system/tech-blocks/DataFlowLink";
 import {tokens} from "../../../../../design-system/theme/tokens";
 
 const Scene: React.FC = () => {
@@ -31,7 +32,7 @@ const Scene: React.FC = () => {
         {nodes.map((node, index) => (
           <React.Fragment key={node.title}>
             <N8nWorkflowNode {...node} active={stage === index}/>
-            {index < 2 && <div style={{width: portrait ? 2 : 45, height: portrait ? 22 : 2, background: index === 0 ? tokens.color.ai : tokens.color.web, boxShadow: "0 0 14px #8B5CF6"}}/>}
+            {index < 2 && <DataFlowLink vertical={portrait} active={stage >= index} color={index === 0 ? tokens.color.ai : tokens.color.web}/>}
           </React.Fragment>
         ))}
       </div>
