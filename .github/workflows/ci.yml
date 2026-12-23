@@ -14,21 +14,24 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
+      - name: Enable pinned pnpm
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.34.9 --activate
       - name: Install dependencies
-        run: npm ci --no-audit --no-fund
+        run: pnpm install --no-frozen-lockfile --no-audit --no-fund
       - name: Test episode scaffolder
-        run: npm run new:ep -- --slug="ci-smoke" --pillar="n8n" --format="both"
+        run: pnpm run new:ep --slug="ci-smoke" --pillar="n8n" --format="both"
       - name: Validate unified content pipeline and configs
         run: |
           python3 -m py_compile audio/pocket-tts/build_audio.py audio/pocket-tts/trim_wav_tail.py audio/pocket-tts/build_content.py
-          python3 -c "import json,pathlib; cs=[json.loads(p.read_text()) for p in pathlib.Path('audio/pocket-tts/configs').glob('*.json')]; assert len(cs)==7; assert all(c.get('render_formats') for c in cs)"
+          python3 -c "import json,pathlib; cs=[json.loads(p.read_text()) for p in pathlib.Path('audio/pocket-tts/configs').glob('*.json')]; assert len(cs)==7; assert all(c.get('render_formats') for c in cs); assert all(float(c['min_duration_seconds']) > 0 and float(c['max_duration_seconds']) >= float(c['min_duration_seconds']) for c in cs)"
           python3 audio/pocket-tts/build_content.py --all --dry-run
       - name: Type check
-        run: npm run typecheck
+        run: pnpm run typecheck
       - name: Lint
-        run: npm run lint
+        run: pnpm run lint
       - name: Bundle Remotion compositions
-        run: npm run build
+        run: pnpm run build
       - name: Render Week 01 smoke tests
-        run: npm run render:week01:ci
+        run: pnpm run render:week01:ci
