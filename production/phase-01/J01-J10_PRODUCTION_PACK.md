@@ -284,6 +284,8 @@ Use this fact sheet when recording. The shipped code and UI take precedence over
 ---
 
 # J08 — Monday 2027-01-04
+
+**Remotion implementation:** [`src/content/2027-01/W01/2027-01-04_remotion-threejs/`](../../src/content/2027-01/W01/2027-01-04_remotion-threejs/) · Composition ID: `2027-01-04-remotion-threejs-16x9` · Narration asset: `public/content/2027-01/W01/2027-01-04_remotion-threejs/voiceover.mp3` (recording still required).
 ## Long-form 02: Why I Replaced Video Editors With TypeScript (Remotion + Three.js)
 
 **Format:** 16:9 · target 5–8 minutes  
