@@ -17,7 +17,7 @@ const Scene03_BrokenWorkflow: React.FC = () => {
         <div style={{position: "absolute", left: 78, top: 150}}><Kicker>THE WORKFLOW BREAKS HERE</Kicker></div>
         <div style={{position: "absolute", left: 78, right: 78, top: 260}}><Heading size={66}>The detection works.<br/><span style={{color: C.red}}>The product doesn't.</span></Heading></div>
         <div style={{position: "absolute", left: 78, right: 78, top: 690, display: "flex", flexDirection: "column", gap: 18}}>
-          {cards.map((card, i) => <Panel key={card.title} accent={card.color} style={{padding: 23, opacity: p, transform: "translateX(" + ((1 - p) * 28) + "px)"}}>
+          {cards.map((card) => <Panel key={card.title} accent={card.color} style={{padding: 23, opacity: p, transform: "translateX(" + ((1 - p) * 28) + "px)"}}>
             <div style={{fontFamily: "monospace", color: card.color, fontSize: 16}}>{card.title}</div>
             <div style={{fontSize: 25, fontWeight: 800, marginTop: 9}}>{card.detail}</div>
           </Panel>)}
