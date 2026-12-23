@@ -1,6 +1,6 @@
 import React from "react";
 import {AbsoluteFill, interpolate, useCurrentFrame} from "remotion";
-import {DirectorCamera, easing, VectorTrace} from "@/engine";
+import {DirectorCamera, easing} from "@/engine";
 import {C, Footer, Heading, Kicker, Panel, Tag} from "../../2026-12-28_cutscript/scenes/SceneKit";
 
 const Scene04_Outcome: React.FC = () => {
