@@ -1,6 +1,6 @@
 # Make AI Output Deterministic with Zod
 
-**HK Labs · Satellite 2 · Thursday · 9:16 · 60 FPS · Target: 38s**
+**HK Labs · Satellite 2 · Thursday · 9:16 · 60 FPS · Target: 40s**
 
 ## Voice-over script
 
@@ -16,13 +16,13 @@ Validate every model response before application code trusts its shape or values
 
 A model can return valid JSON with the wrong fields, invalid values, or a dangerous action. Define a Zod schema, parse at runtime, handle validation failure explicitly, and validate again at the tool boundary. Never treat a prompt as a type system.
 
-**00:27–00:38 — Loop close**
+**00:27–00:40 — Loop close**
 
-The reliable boundary is simple: validate every model response.
+That is why valid JSON can still break production.
 
 ## Production direction
 - First frame: oversized hook, no intro card.
-- CodeStudio: reveal the exact code excerpt during the middle section; keep it legible in portrait.
+- CodeStudio: reveal the code excerpt during the middle section; keep it legible in portrait.
 - DirectorCamera: meaningful reframing at least every three seconds.
 - VectorTrace: animate the system boundary during the proof.
 - SFX: restrained impact on the hook, two interface ticks on code reveals, low resolve at the loop.

@@ -18,11 +18,11 @@ Use n8n when the workflow is mostly orchestration, integrations, and visible han
 
 **00:27–00:40 — Loop close**
 
-Choose based on one question: what failure mode can your team maintain?
+So stop choosing automation tools by hype.
 
 ## Production direction
 - First frame: oversized hook, no intro card.
-- CodeStudio: reveal the exact code excerpt during the middle section; keep it legible in portrait.
+- CodeStudio: reveal the code excerpt during the middle section; keep it legible in portrait.
 - DirectorCamera: meaningful reframing at least every three seconds.
 - VectorTrace: animate the system boundary during the proof.
 - SFX: restrained impact on the hook, two interface ticks on code reveals, low resolve at the loop.

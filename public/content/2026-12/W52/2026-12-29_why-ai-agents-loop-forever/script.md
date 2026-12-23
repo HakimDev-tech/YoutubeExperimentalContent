@@ -1,6 +1,6 @@
 # Why AI Agents Loop Forever (And How to Stop Them)
 
-**HK Labs · Satellite 1 · Tuesday · 9:16 · 60 FPS · Target: 37s**
+**HK Labs · Satellite 1 · Tuesday · 9:16 · 60 FPS · Target: 40s**
 
 ## Voice-over script
 
@@ -16,13 +16,13 @@ An AI agent can fail by calling the same tool again after the same failure.
 
 The failure is not that the model made one bad decision. It is that your system let the same failure repeat without a terminal state. Cap tool steps, classify permanent errors, and persist a failed or completed state.
 
-**00:27–00:37 — Loop close**
+**00:27–00:40 — Loop close**
 
-Until you add a hard stop, you get: a worker that keeps calling the same tool.
+And that's how an agent can loop forever.
 
 ## Production direction
 - First frame: oversized hook, no intro card.
-- CodeStudio: reveal the exact code excerpt during the middle section; keep it legible in portrait.
+- CodeStudio: reveal the code excerpt during the middle section; keep it legible in portrait.
 - DirectorCamera: meaningful reframing at least every three seconds.
 - VectorTrace: animate the system boundary during the proof.
 - SFX: restrained impact on the hook, two interface ticks on code reveals, low resolve at the loop.

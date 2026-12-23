@@ -1,34 +1,30 @@
 # HK Labs — Code-Driven Video Production Studio
 
-This repository is the production system behind **HK Labs**, an English-language YouTube channel focused on **Systems & Product Engineering**: software architecture, AI systems, automation and real product builds.
+This repository contains the production system for **HK Labs**, an English-language channel focused on four editorial pillars: **AI Engineering, Systems Architecture, Automation (n8n), and Code-Driven Video**.
 
-## Editorial operating model
-
-- **Monday:** one 16:9 long-form episode (5–8 minutes).
-- **Tuesday / Thursday / Saturday:** three 9:16 Satellite Shorts, each built around a distinct insight from Monday's episode and linked through YouTube Related Video when available.
+## Weekly publishing model
+- **Monday:** one 16:9 Long-form episode.
+- **Tuesday / Thursday / Saturday:** three 9:16 Satellite Shorts derived from Monday's episode and linked with YouTube Related Video when available.
 - **Wednesday / Friday / Sunday:** three independent 9:16 Native/Discovery Shorts.
-- **Language:** English for public scripts, titles, descriptions, captions and on-screen text.
-- **Editorial rule:** solve a real viewer problem or demonstrate a real product/system. No institutional channel introductions or creator-centred manifesto episodes.
-- **Visual rule:** immediate first-frame hook; meaningful visual change every 3–4 seconds; custom 2-second hooks for Shorts.
+- **Language:** English for public scripts, narration, titles, descriptions, captions and on-screen text.
+- **Retention:** first-frame hook, bespoke two-second Shorts hooks, a meaningful visual change every three seconds, and a coherent loop ending on every Short.
 
-See [AGENTS.md](./AGENTS.md) for mandatory generation rules, [ROADMAP_90_DAYS.md](./ROADMAP_90_DAYS.md) for the 12-week calendar and [PRODUCTION_WORKFLOW.md](./PRODUCTION_WORKFLOW.md) for production and release gates.
+See [AGENTS.md](./AGENTS.md) for editorial rules, [ROADMAP_90_DAYS.md](./ROADMAP_90_DAYS.md) for the 12-week calendar and [PRODUCTION_WORKFLOW.md](./PRODUCTION_WORKFLOW.md) for production gates.
 
 ## Production stack
-
-- **Remotion + React + TypeScript** — deterministic, component-based video compositions.
-- **React Three Fiber + Three.js + Drei** — 3D scenes and spatial interfaces.
-- **Tailwind CSS** — styling utilities and design consistency.
-- **Lucide React** — technical iconography.
-- **Zod** — runtime validation of composition properties.
-- **ESLint + Prettier + TypeScript** — static analysis and code quality.
-- **GitHub Actions** — continuous validation of scaffolding, types, lint, bundle and render smoke tests.
+- Remotion + React + TypeScript — deterministic, component-based compositions.
+- React Three Fiber + Three.js + Drei — 3D scenes and spatial interfaces.
+- Tailwind CSS — styling utilities.
+- Lucide React — technical iconography.
+- Zod — runtime validation.
+- ESLint + Prettier + TypeScript — static analysis and quality.
+- GitHub Actions — scaffolding, type checks, lint, bundle and render smoke tests.
 
 ## Repository layout
-
 ```text
 src/
 ├── design-system/     # Frozen shared visual primitives
-├── engine/            # Frozen shared animation/timeline engine
+├── engine/            # Frozen timeline, camera and animation engine
 ├── content/YYYY-MM/WXX/YYYY-MM-DD_slug/
 │   ├── episode.ts     # Typed episode manifest
 │   ├── index.tsx      # Episode composition
@@ -46,12 +42,10 @@ scripts/
 └── render-episode.mjs
 ```
 
-**Boundary rule:** do not modify `src/engine/` or `src/design-system/` for editorial batches. Episode-specific implementation belongs in its own `src/content/` folder.
+**Boundary rule:** do not modify `src/engine/`, `src/design-system/` or `scripts/` for editorial batches. Episode-specific implementation belongs in `src/content/`.
 
 ## Quick start
-
-Requirements: Node.js 20.19+ (Node 22 recommended), npm 10+, and a Remotion-compatible Chromium environment.
-
+Requirements: Node.js 20.19+ (Node 22 recommended), npm 10+ and a Remotion-compatible Chromium environment.
 ```bash
 git clone https://github.com/HakimDev-tech/YoutubeExperimentalContent.git
 cd YoutubeExperimentalContent
@@ -59,36 +53,12 @@ npm ci
 npm run dev
 ```
 
-## Generate an episode workspace
-
+## Generate and render
 ```bash
 npm run new:ep -- --slug="episode-topic" --pillar="ai" --format="both"
-```
-
-Supported pillars: web, n8n, ai, product. Supported formats: 16:9, 9:16, both.
-
-## Render an episode
-
-```bash
 npm run render:ep -- --path="YYYY-MM/WXX/YYYY-MM-DD_slug" --quality=draft
 npm run render:ep -- --path="YYYY-MM/WXX/YYYY-MM-DD_slug" --quality=master
 ```
+Internal pillar keys map to the editorial pillars as follows: `ai` = AI Engineering, `web` = Systems Architecture, `n8n` = Automation, `product` = Code-Driven Video. Supported formats: 16:9, 9:16, both.
 
-Exports are written to the ignored `out/` directory. A render or green CI run proves technical validity, not editorial approval; review the complete final video and audio before scheduling.
-
-## Legacy pilot note
-
-The earlier `2026-12-23_pilot-architecture` manifesto composition is a legacy internal identity experiment, **not** a public Episode 01 and not part of the new editorial calendar. Do not publish it as a channel introduction. The 90-day roadmap defines the current episode order.
-
-The existing `2026-12-23_code-video-studio` project is retained as an implementation reference for the code-driven video pipeline. Its old script is a legacy draft and must be re-authored in English against the Week 02 brief before it is considered publishable.
-
-## Quality gates
-
-```bash
-npm run typecheck
-npm run lint
-npm run format:check
-npm run build
-```
-
-GitHub Actions exercises scaffolding, static checks, bundling and representative render smoke tests. Always inspect the complete master separately.
+Exports are written to the ignored `out/` directory. A green CI run proves technical validity, not editorial approval. Review the complete final video and audio before scheduling.

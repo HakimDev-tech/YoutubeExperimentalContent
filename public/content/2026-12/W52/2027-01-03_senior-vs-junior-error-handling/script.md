@@ -22,7 +22,7 @@ Remember this when you add retries: a retry is not an error strategy.
 
 ## Production direction
 - First frame: oversized hook, no intro card.
-- CodeStudio: reveal the exact code excerpt during the middle section; keep it legible in portrait.
+- CodeStudio: reveal the code excerpt during the middle section; keep it legible in portrait.
 - DirectorCamera: meaningful reframing at least every three seconds.
 - VectorTrace: animate the system boundary during the proof.
 - SFX: restrained impact on the hook, two interface ticks on code reveals, low resolve at the loop.
