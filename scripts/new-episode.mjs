@@ -63,12 +63,12 @@ export const ${pascal}: React.FC<EpisodeCompositionProps> = () => <AbsoluteFill 
 `);
 await writeNew(path.join(source, "episode.ts"), `import type {EpisodeDefinition} from "../../../../lib/episode-types";
 import {${pascal}} from "./index";
-import {episodeMeta, calculateEpisodeMetadata} from "./schema";
+import {episodeMeta, calculateEpisodeMetadata, episodeSchema} from "./schema";
 export const episodeDefinition: EpisodeDefinition = {
   id: "${id}", title: episodeMeta.title, pillar: episodeMeta.pillar, week: "${week}",
   component: ${pascal}, defaultProps: {aspectRatio: "${formats[0]}"},
   durationInFrames: episodeMeta.fallbackDurationInSeconds * episodeMeta.fps,
-  fps: episodeMeta.fps, formats: [...episodeMeta.formats], calculateMetadata: calculateEpisodeMetadata
+  fps: episodeMeta.fps, formats: [...episodeMeta.formats], schema: episodeSchema, calculateMetadata: calculateEpisodeMetadata
 };
 `);
 await writeNew(path.join(source, "script.md"), `# ${id}\n\n- Date: ${date}\n- Pillar: ${pillar}\n- Formats: ${formats.join(", ")}\n- Runtime fallback: 60 seconds\n\n## Scene breakdown\n\n| Timecode | Scene | Voice-over | Visual |\n|---|---|---|---|\n| 00:00 | Hook | [Narration] | [Visual] |\n| 00:10 | Context | [Narration] | [Visual] |\n| 00:35 | Demonstration | [Narration] | [Visual] |\n| 00:55 | Outro | [Narration] | [Visual] |\n`);
