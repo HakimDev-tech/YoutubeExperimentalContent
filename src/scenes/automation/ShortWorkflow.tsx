@@ -15,7 +15,7 @@ export const ShortWorkflow: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const intro = spring({ frame: frame - 8, fps, config: { damping: 22, stiffness: 100 } });
-  const active = Math.min(2, Math.floor(Math.max(0, frame - 55) / 420));
+  const active = frame < 900 ? 0 : frame < 2100 ? 1 : 2;
   const headline = frame < 900 ? "FROM EVENT" : frame < 2100 ? "TO INTELLIGENCE" : "TO ACTION";
   const caption = frame < 900 ? "A webhook starts the workflow." : frame < 2100 ? "An agent interprets the context." : "An automated action closes the loop.";
   const outro = interpolate(frame, [3450, 3600], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
