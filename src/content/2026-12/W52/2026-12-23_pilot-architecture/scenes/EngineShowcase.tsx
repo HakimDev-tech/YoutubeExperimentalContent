@@ -1,5 +1,5 @@
 import React from "react";
-import {AbsoluteFill, useCurrentFrame} from "remotion";
+import {AbsoluteFill} from "remotion";
 import {DirectorCamera, CodeStudio, VectorTrace, createDirectorTimeline, useDirectorTimeline, easing} from "@/engine";
 import {tokens} from "@/design-system/theme/tokens";
 
@@ -21,7 +21,6 @@ const code = [
 ].join("\n");
 
 export const EngineShowcase: React.FC = () => {
-  const frame = useCurrentFrame();
   const {frame: directorFrame, get} = useDirectorTimeline(timeline);
   const zoomPhase = get("zoomCode")?.progress ?? 0;
   const dataPhase = get("dataFlow")?.progress ?? 0;
