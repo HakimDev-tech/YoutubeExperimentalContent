@@ -1,5 +1,5 @@
 import React from "react";
-import {AbsoluteFill, interpolate, useCurrentFrame} from "remotion";
+import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from "remotion";
 import {Canvas, useFrame} from "@react-three/fiber";
 import type * as THREE from "three";
 import {DirectorCamera, easing} from "@/engine";
@@ -7,10 +7,13 @@ import {C, Footer, Heading, Kicker, Panel, Tag} from "../../../../2026-12/W53/20
 
 const SpatialObject: React.FC = () => {
   const ref = React.useRef<THREE.Mesh>(null);
-  useFrame(({clock}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  useFrame(() => {
     if (ref.current) {
-      ref.current.rotation.x = clock.getElapsedTime() * 0.18;
-      ref.current.rotation.y = clock.getElapsedTime() * 0.32;
+      const seconds = frame / fps;
+      ref.current.rotation.x = seconds * 0.18;
+      ref.current.rotation.y = seconds * 0.32;
     }
   });
   return <mesh ref={ref}><icosahedronGeometry args={[1.25, 1]}/><meshStandardMaterial color="#43D9E6" wireframe emissive="#43D9E6" emissiveIntensity={0.45}/></mesh>;
