@@ -236,6 +236,8 @@ Use this fact sheet when recording. The shipped code and UI take precedence over
 ---
 
 # J06 — Saturday 2027-01-02
+
+**Remotion implementation:** [`src/content/2027-01/W53/2027-01-02-timeline-not-video/`](../../src/content/2027-01/W53/2027-01-02-timeline-not-video/) · Composition ID: `2027-01-02-timeline-not-video-9x16` · Narration asset: `public/content/2027-01/W53/2027-01-02-timeline-not-video/voiceover.mp3` (recording still required).
 ## Satellite 3: Why CutScript Exports a Timeline Instead of a Finished Video
 
 **Format:** 9:16 · 25–40 seconds · **Related Video:** J01  
