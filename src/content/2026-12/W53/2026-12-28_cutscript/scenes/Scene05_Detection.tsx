@@ -22,7 +22,7 @@ const Scene05_Detection: React.FC = () => {
         <div style={{position: "absolute", left: 118, top: 155}}><Heading size={57}>The detector is a small state machine.</Heading></div>
         <Panel accent={C.violet} style={{position: "absolute", left: 118, top: 315, width: 1000, padding: 24}}>
           <div style={{display: "flex", justifyContent: "space-between", marginBottom: 15}}><Tag color={C.violet}>SOURCE-VERIFIED LOGIC</Tag><span style={{fontFamily: "monospace", color: C.muted, fontSize: 14}}>computeSegmentsForItem()</span></div>
-          <CodeStudio code={detectionCode} mode="focus" highlightLines={[1, 2, 3, 4, 5]} fontSize={21}/>
+          <CodeStudio code={detectionCode} mode="focus" highlightLines={[1, 2, 3, 4, 5, 6]} fontSize={21}/>
         </Panel>
         <div style={{position: "absolute", right: 118, top: 315, width: 560, display: "flex", flexDirection: "column", gap: 16}}>
           {[
@@ -38,7 +38,7 @@ const Scene05_Detection: React.FC = () => {
         </div>
         <div style={{position: "absolute", left: 120, bottom: 132, fontFamily: "monospace", color: C.muted, fontSize: 16}}>ILLUSTRATIVE DEFAULT STATE · PRESETS OVERRIDE THESE VALUES</div>
         <div style={{position: "absolute", right: 120, bottom: 126, width: 420, height: 6, borderRadius: 10, background: "#243244"}}><div style={{width: progress + "%", height: "100%", background: C.cyan, borderRadius: 10}}/></div>
-        <Footer label="05 / THRESHOLD · HYSTERESIS · DURATION · PADDING"/>
+        <Footer label="05 / THRESHOLD · HYSTERESIS · MIN SPEECH · PADDING"/>
       </DirectorCamera>
     </AbsoluteFill>
   );
