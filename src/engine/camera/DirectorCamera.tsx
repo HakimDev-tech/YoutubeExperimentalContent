@@ -1,6 +1,6 @@
 import React, {type CSSProperties, type ReactNode} from "react";
 import {interpolate, useCurrentFrame} from "remotion";
-import {easing, type Easing} from "../timeline/useDirectorTimeline";
+import {easing as defaultEasing, type Easing} from "../timeline/useDirectorTimeline";
 
 export interface CameraKeyframe {
   readonly atFrame: number;
@@ -36,7 +36,7 @@ const sample = (frames: readonly CameraKeyframe[], frame: number, key: keyof Cam
 };
 
 export const DirectorCamera: React.FC<DirectorCameraProps> = ({
-  keyframes, children, easing: ease = easing.smoothCamera, className, style, perspective = 1200,
+  keyframes, children, easing: ease = defaultEasing.smoothCamera, className, style, perspective = 1200,
 }) => {
   const frame = useCurrentFrame();
   const x = sample(keyframes, frame, "x", 0, ease);
