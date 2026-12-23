@@ -6,6 +6,10 @@
 **Publishing cadence:** 1 long-form video every Monday + 6 Shorts Tuesday–Sunday.  
 **Scope:** 12 weekly long-form episodes + 72 Shorts across 12 complete weeks, followed by a 6-day review/transition window (Days 85–90). Batch production is allowed; publication remains scheduled.
 
+## Production packs
+
+- **Phase 01 (J01–J10):** [Executable production pack](./production/phase-01/J01-J10_PRODUCTION_PACK.md) — complete English voice-over scripts, hooks, titles, descriptions, thumbnails, CTAs, visual assets and daily publication checklists for 2026-12-28 through 2027-01-06.
+
 ## 1. Non-negotiable editorial decisions
 
 1. No institutional, creator-introduction or ego-centred long-form videos. No “Why I'm Building HK Labs”, “What Is HK Labs?” or channel manifesto as an episode.
