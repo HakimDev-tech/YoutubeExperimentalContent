@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 import {useFrame} from "@react-three/fiber";
 import {useCurrentFrame} from "remotion";
 import type {PerspectiveCamera} from "three";
