@@ -47,21 +47,33 @@ npm run new:ep -- --slug="episode-topic" --pillar="ai" --format="both"
 - [ ] Natives stand alone and test a cold-audience topic.
 - [ ] 9:16 layout, readable code and accurate captions.
 
-## 6. Record, render and review
-- [ ] Record clear English voice-over; clean noise, clicks and unwanted silence.
-- [ ] Measure narration duration and synchronize composition metadata and captions.
-- [ ] Use licensed assets only; record source and licence details.
-- [ ] Run `npm run typecheck`, `npm run lint`, `npm run format:check` and `npm run build`.
-- [ ] Render draft and inspect at normal speed on desktop and mobile-sized display.
-- [ ] Review the entire master, including first/last frames, transitions and audio sync.
-- [ ] Confirm no placeholders, clipped text, visual dead zones or unsupported claims remain.
+## 6. Unified content build (audio + video)
 
-## 6A. Voice-over generation (Week 01)
-- [ ] Generate narration with Pocket TTS alba using python3 audio/pocket-tts/build_audio.py --all.
-- [ ] Use 48 kHz mono PCM16 voice.wav masters; do not transcode to MP3 as an intermediate.
-- [ ] Confirm timing.generated.ts manifests are at 60 FPS and match FFprobe durations.
-- [ ] Listen to all seven masters and inspect EBU R128 reports before rendering.
-- [ ] Do not commit generated WAVs or audio/pocket-tts/work/; commit scripts, configs and timing manifests.
+Every asset has one production config in `audio/pocket-tts/configs/<asset-id>.json`. It owns narration segments, voice settings, audio output/timing paths and Remotion render formats. Build the audio master and the matching video from that one config:
+
+```bash
+# One asset: draft render (720p)
+npm run content:build -- --asset 2026-12-23_ai-agent-architecture
+
+# One asset: final render (1080p)
+npm run content:build -- --asset 2026-12-23_ai-agent-architecture --quality master
+
+# All seven Week 01 assets
+npm run content:build:all -- --quality master
+
+# Regenerate audio even if a current WAV/timing pair exists
+npm run content:build -- --asset 2026-12-23_ai-agent-architecture --quality master --force-audio
+
+# Preview the commands without running them
+npm run content:build -- --asset 2026-12-23_ai-agent-architecture --dry-run
+```
+
+- [ ] The command generates Pocket TTS audio only when the WAV or timing manifest is missing or older than its config/builder; use `--force-audio` to regenerate.
+- [ ] Remotion then renders each configured format; long-form defaults to 16:9 and Shorts to 9:16.
+- [ ] Draft is 720p; master defaults to 1080p. Use `--resolution=4k` with master for 4K.
+- [ ] WAV masters and MP4 renders remain local and Git-ignored. Timing manifests and production configs are versioned.
+- [ ] Review the complete audio/video render, captions, framing and sync before approval. A successful render is not editorial approval.
+- [ ] For manual low-level audio-only work, `npm run audio:build -- --asset <asset-id>` remains available.
 
 ## 7. Director audit
 1. **Editorial truth:** concrete problem, verifiable claims, real engineering trade-off, useful without creator context.

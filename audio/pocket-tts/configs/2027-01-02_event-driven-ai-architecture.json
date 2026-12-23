@@ -34,5 +34,8 @@
       "pad_seconds": 0.35,
       "text": "And that's why you should stop building your agent as one function."
     }
+  ],
+  "render_formats": [
+    "9x16"
   ]
 }

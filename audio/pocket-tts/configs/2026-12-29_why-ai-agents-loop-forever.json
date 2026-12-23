@@ -34,5 +34,8 @@
       "pad_seconds": 0.35,
       "text": "And that's how an agent can loop forever."
     }
+  ],
+  "render_formats": [
+    "9x16"
   ]
 }

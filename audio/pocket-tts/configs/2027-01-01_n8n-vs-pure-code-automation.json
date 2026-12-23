@@ -34,5 +34,8 @@
       "pad_seconds": 0.35,
       "text": "So stop choosing automation tools by hype."
     }
+  ],
+  "render_formats": [
+    "9x16"
   ]
 }

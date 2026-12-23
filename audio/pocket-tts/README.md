@@ -42,3 +42,18 @@ The timing manifest is synchronization metadata; current compositions still own 
 3. Verify duration and 60 FPS timing.
 4. Render the full composition and inspect synchronization.
 5. Approve narration/captions only after full playback review.
+
+## One-command production (recommended)
+
+From the repository root, use the content builder to generate/reuse the narration and render the matching Remotion composition:
+
+```bash
+npm run content:build -- --asset 2026-12-23_ai-agent-architecture
+npm run content:build -- --asset 2026-12-23_ai-agent-architecture --quality master
+npm run content:build:all -- --quality master
+```
+
+The first command defaults to a fast 720p draft. Master defaults to 1080p; add `--resolution=4k` for 4K. The builder reuses a WAV and timing manifest when both are present and newer than the production config and audio builder. Use `--force-audio` to regenerate narration. Use `--dry-run` to inspect the planned commands.
+
+Each config now includes `render_formats`; the long episode renders 16:9 and Shorts render 9:16. Output MP4 files are written to `out/`. WAV and MP4 files are ignored by Git.
+

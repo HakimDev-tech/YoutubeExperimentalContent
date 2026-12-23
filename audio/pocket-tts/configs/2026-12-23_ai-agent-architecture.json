@@ -39,5 +39,8 @@
       "pad_seconds": 0.35,
       "text": "Production agents need boring guarantees: durable state, validated inputs, bounded execution, idempotent tools, classified errors, observable transitions, and a human approval gate for consequential actions. Use the model for ambiguity. Use your system for control. This is HK Labs. Build systems that fail predictably."
     }
+  ],
+  "render_formats": [
+    "16x9"
   ]
 }

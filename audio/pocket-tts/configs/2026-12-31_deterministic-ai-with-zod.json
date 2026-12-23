@@ -34,5 +34,8 @@
       "pad_seconds": 0.35,
       "text": "That is why valid JSON can still break production."
     }
+  ],
+  "render_formats": [
+    "9x16"
   ]
 }

@@ -34,5 +34,8 @@
       "pad_seconds": 0.35,
       "text": "Remember this when you add retries: a retry is not an error strategy."
     }
+  ],
+  "render_formats": [
+    "9x16"
   ]
 }
