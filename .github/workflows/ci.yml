@@ -22,7 +22,7 @@ jobs:
         run: |
           if [ ! -f pnpm-lock.yaml ]; then pnpm import; fi
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile --no-audit --no-fund
+        run: pnpm install --frozen-lockfile
       - name: Test episode scaffolder
         run: pnpm run new:ep --slug="ci-smoke" --pillar="n8n" --format="both"
       - name: Validate unified content pipeline and configs
