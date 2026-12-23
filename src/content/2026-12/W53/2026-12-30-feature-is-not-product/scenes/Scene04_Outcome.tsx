@@ -13,7 +13,7 @@ const Scene04_Outcome: React.FC = () => {
         <div style={{position: "absolute", left: 78, right: 78, top: 260}}><Heading size={66}>A product connects the problem to a usable result.</Heading></div>
         <Panel accent={C.green} style={{position: "absolute", left: 78, right: 78, top: 650, padding: 26}}>
           <div style={{display: "flex", justifyContent: "space-between", alignItems: "center"}}>
-            <Tag color={C.green}>USER WORKFLOW</Tag><span style={{fontFamily: "monospace", color: C.muted}}>OUTCOME > FEATURE COUNT</span>
+            <Tag color={C.green}>USER WORKFLOW</Tag><span style={{fontFamily: "monospace", color: C.muted}}>OUTCOME &gt; FEATURE COUNT</span>
           </div>
           <div style={{display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 48, opacity: p}}>
             {["PROBLEM", "WORKFLOW", "OUTCOME"].map((v, i) => <div key={v} style={{width: 225, textAlign: "center"}}>
