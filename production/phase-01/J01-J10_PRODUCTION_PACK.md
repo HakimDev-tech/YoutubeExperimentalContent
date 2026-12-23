@@ -164,6 +164,8 @@ Use this fact sheet when recording. The shipped code and UI take precedence over
 ---
 
 # J03 — Wednesday 2026-12-30
+
+**Remotion implementation:** [`src/content/2026-12/W53/2026-12-30-feature-is-not-product/`](../../src/content/2026-12/W53/2026-12-30-feature-is-not-product/) · Composition ID: `2026-12-30-feature-is-not-product-9x16` · Narration asset: `public/content/2026-12/W53/2026-12-30-feature-is-not-product/voiceover.mp3` (recording still required).
 ## Native 1: A Feature Is Not a Product
 
 **Format:** 9:16 · 25–35 seconds · standalone Native  
