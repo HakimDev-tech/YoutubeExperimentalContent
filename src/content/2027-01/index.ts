@@ -3,5 +3,6 @@ import {mvpMissingFeaturesShort} from "./W53/2027-01-01_mvp-missing-features/epi
 import {timelineNotVideoShort} from "./W53/2027-01-02-timeline-not-video/episode";
 import {validateBeforeCodeShort} from "./W53/2027-01-03-validate-before-code/episode";
 import {remotionThreeJsEpisode} from "./W01/2027-01-04_remotion-threejs/episode";
+import {videoTimelineDataShort} from "./W01/2027-01-05-video-timeline-data/episode";
 
-export const episodes: EpisodeDefinition[] = [mvpMissingFeaturesShort, timelineNotVideoShort, validateBeforeCodeShort, remotionThreeJsEpisode];
+export const episodes: EpisodeDefinition[] = [mvpMissingFeaturesShort, timelineNotVideoShort, validateBeforeCodeShort, remotionThreeJsEpisode, videoTimelineDataShort];
