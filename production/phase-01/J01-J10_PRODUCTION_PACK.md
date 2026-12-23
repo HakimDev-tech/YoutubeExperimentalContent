@@ -29,7 +29,7 @@ Use this fact sheet when recording. The shipped code and UI take precedence over
 
 # J01 — Monday 2026-12-28
 
-**Remotion implementation:** [`src/content/2026-12/W52/2026-12-28_cutscript/`](../../src/content/2026-12/W52/2026-12-28_cutscript/) · Composition ID: `2026-12-28-cutscript-16x9` · Narration asset: `public/content/2026-12/W52/2026-12-28_cutscript/voiceover.mp3` (recording still required).
+**Remotion implementation:** [`src/content/2026-12/W53/2026-12-28_cutscript/`](../../src/content/2026-12/W53/2026-12-28_cutscript/) · Composition ID: `2026-12-28-cutscript-16x9` · Narration asset: `public/content/2026-12/W53/2026-12-28_cutscript/voiceover.mp3` (recording still required).
 ## Long-form 01: How I Designed and Built CutScript
 
 **Format:** 16:9 · target 5–8 minutes  
