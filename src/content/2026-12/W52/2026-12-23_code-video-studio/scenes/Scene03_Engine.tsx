@@ -1,5 +1,5 @@
 import React from "react";
-import {AbsoluteFill,useCurrentFrame} from "remotion";
+import {AbsoluteFill} from "remotion";
 import {CodeStudio,DirectorCamera,VectorTrace,createDirectorTimeline,useDirectorTimeline,easing} from "@/engine";
 const timeline=createDirectorTimeline().add("timeline",900).add("camera",900).add("code",900).add("vector",900);
 const before="type Clip = { title: string; duration: number };\nconst clips = [{ title: 'intro', duration: 90 }];";
