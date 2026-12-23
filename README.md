@@ -11,7 +11,7 @@ A deterministic, modular production system for technical videos, powered by Remo
 ## Quick start
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
