@@ -36,7 +36,7 @@ export const VectorTrace: React.FC<VectorTraceProps> = ({
         <filter id="vector-trace-glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       </defs>
       <path d={path} pathLength={pathLength} fill="none" stroke={color} strokeOpacity={0.2} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round"/>
-      <path d={path} fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round"
+      <path d={path} pathLength={pathLength} fill="none" stroke={color} strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round"
         strokeDasharray={pathLength} strokeDashoffset={dashOffset}/>
       {progress > 0 ? <path d={path} pathLength={pathLength} fill="none" stroke={pulseColor} strokeWidth={strokeWidth * 1.8} strokeLinecap="round"
         strokeDasharray={`${pulseLength} ${Math.max(0, pathLength - pulseLength)}`} strokeDashoffset={pulseOffset}
