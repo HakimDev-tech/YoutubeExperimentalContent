@@ -1,7 +1,7 @@
 import React from "react";
 import {AbsoluteFill, interpolate, useCurrentFrame} from "remotion";
 import {DirectorCamera, easing} from "@/engine";
-import {C, Footer, Heading, Kicker, Panel} from "../../2026-12-28_cutscript/scenes/SceneKit";
+import {C, Footer, Heading, Kicker, Panel, Tag} from "../../2026-12-28_cutscript/scenes/SceneKit";
 
 const Scene04_Tradeoff: React.FC = () => {
   const f = useCurrentFrame();
