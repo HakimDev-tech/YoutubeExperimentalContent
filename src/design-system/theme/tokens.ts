@@ -1,3 +1,10 @@
+export const brand = {
+  name: "HakimDev",
+  studio: "HakimDev Studio",
+  descriptor: "Software Engineering · AI Systems · Automation · Product Engineering",
+  version: "1.0.0",
+} as const;
+
 export const tokens = {
   color: {
     background: "#09090B",
@@ -12,6 +19,7 @@ export const tokens = {
     n8n: "#FF6D5A",
     ai: "#8B5CF6",
     product: "#10B981",
+    brand: "#06B6D4",
   },
   layout: {
     landscape: {width: 1920, height: 1080, safeX: 96, safeY: 72},
