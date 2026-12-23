@@ -9,7 +9,7 @@
   "sample_format": "s16",
   "target_lufs": -16,
   "true_peak_dbtp": -2,
-  "min_duration_seconds": 210,
+  "min_duration_seconds": 180,
   "max_duration_seconds": 270,
   "public_audio": "public/content/2026-12/W52/2026-12-23_ai-agent-architecture/voice.wav",
   "timing_output": "src/content/2026-12/W52/2026-12-23_ai-agent-architecture/timing.generated.ts",
