@@ -1,0 +1,1 @@
+import React from "react";export const ApiFlow:React.FC<{label:string;active:boolean}>=({label,active})=><div style={{display:"flex",alignItems:"center",gap:12,color:active?"#06B6D4":"#71717A",fontFamily:"JetBrains Mono"}}><span style={{width:9,height:9,borderRadius:9,background:"currentColor"}}/>{label}<span style={{height:1,flex:1,background:"currentColor"}}/></div>;
