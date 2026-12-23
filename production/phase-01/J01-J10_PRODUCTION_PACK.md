@@ -188,6 +188,8 @@ Use this fact sheet when recording. The shipped code and UI take precedence over
 ---
 
 # J04 — Thursday 2026-12-31
+
+**Remotion implementation:** [`src/content/2026-12/W53/2026-12-31-review-proposed-cuts/`](../../src/content/2026-12/W53/2026-12-31-review-proposed-cuts/) · Composition ID: `2026-12-31-review-proposed-cuts-9x16` · Narration asset: `public/content/2026-12/W53/2026-12-31_review-proposed-cuts/voiceover.mp3` (recording still required).
 ## Satellite 2: Why CutScript Lets You Review Every Proposed Cut
 
 **Format:** 9:16 · 25–40 seconds · **Related Video:** J01  
