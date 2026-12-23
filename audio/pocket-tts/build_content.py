@@ -123,11 +123,13 @@ def main():
         parser.error("Draft is fixed at 720p; use --resolution=1080p or choose --quality=master.")
 
     configs = load_configs(args.asset, args.all)
-    missing_tools = [name for name in ("pnpm", "uvx", "ffmpeg", "ffprobe") if shutil.which(name) is None]
+    missing_tools = [name for name in ("pnpm",) if shutil.which(name) is None]
+    if not args.dry_run:
+        missing_tools.extend(name for name in ("uvx", "ffmpeg", "ffprobe") if shutil.which(name) is None)
+        if not (ROOT / "node_modules/remotion").exists():
+            raise RuntimeError("Remotion is not installed. Run pnpm install before building content.")
     if missing_tools:
         raise RuntimeError("Missing required executables on PATH: " + ", ".join(missing_tools))
-    if not (ROOT / "node_modules/remotion").exists():
-        raise RuntimeError("Remotion is not installed. Run pnpm install before building content.")
 
     failures = []
     for path in configs:
