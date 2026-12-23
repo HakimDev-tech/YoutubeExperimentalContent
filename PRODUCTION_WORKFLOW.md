@@ -96,7 +96,7 @@ npm run render:ep -- --path="YYYY-MM/WXX/YYYY-MM-DD_slug" --quality=master --res
 
 - [ ] Confirm the export exists in out/ and has the expected date/slug filename.
 - [ ] Inspect the full MP4, including the first and last frames.
-- [ ] Verify frame rate, dimensions, codec, audio stream and duration with a media inspector such as ffprobe.
+- [ ] Verify frame rate, dimensions, H.264 High profile, yuv420p, audio stream/bitrate and duration with a media inspector such as ffprobe.
 - [ ] Watch the final master end-to-end; check for black frames, missing assets, clipped text and audio drift.
 - [ ] Archive the approved script, source assets and final export according to the studio's retention policy.
 
