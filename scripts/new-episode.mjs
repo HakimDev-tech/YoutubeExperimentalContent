@@ -75,6 +75,7 @@ export const episodeDefinition: EpisodeDefinition = {
 await writeNew(path.join(source, "script.md"), `# ${id}\n\n- Date: ${date}\n- Pillar: ${pillar}\n- Formats: ${formats.join(", ")}\n- Runtime fallback: 60 seconds\n\n## Scene breakdown\n\n| Timecode | Scene | Voice-over | Visual |\n|---|---|---|---|\n| 00:00 | Hook | [Narration] | [Visual] |\n| 00:10 | Context | [Narration] | [Visual] |\n| 00:35 | Demonstration | [Narration] | [Visual] |\n| 00:55 | Outro | [Narration] | [Visual] |\n`);
 await writeNew(path.join(source, "scenes", ".gitkeep"), "");
 await writeNew(path.join(assets, "README.md"), "# Episode assets\n\nAdd voiceover.mp3, music.mp3 and captions.json here.\n");
+await writeNew(path.join(assets, "captions.json"), "[]\n");
 await writeNew(path.join(assets, ".gitkeep"), "");
 
 const monthIndex = path.join(root, "src", "content", month, "index.ts");
