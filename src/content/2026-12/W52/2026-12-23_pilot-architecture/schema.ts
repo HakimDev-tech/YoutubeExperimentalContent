@@ -11,7 +11,7 @@ export type PilotProps = z.infer<typeof episodeSchema>;
 
 export const episodeMeta = {
   id: "2026-12-23_pilot-architecture",
-  title: "Inside the Architecture",
+  title: "The HakimDev Manifesto",
   pillar: "web" as const,
   fallbackDurationInSeconds: 15,
   fps: 60,
