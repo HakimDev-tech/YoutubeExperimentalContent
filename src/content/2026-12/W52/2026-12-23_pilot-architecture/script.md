@@ -1,16 +1,29 @@
-# Episode 001 — Inside the Architecture
+# Episode 01 — The HakimDev Manifesto
 
-- Pillar: Web / Architecture
-- Runtime: 15 seconds, 900 frames at 60 FPS
+- Brand: HakimDev Studio
+- Pillar: Software Engineering / AI Systems / Automation / Product Engineering
+- Runtime target: 15 seconds, 900 frames at 60 FPS
 - Formats: 16:9 and 9:16
+- Editorial role: Official channel manifesto and introduction
 
-## Scene 01 — Hook 3D (00:00–00:04)
-Voice-over: Every product starts as an idea. Engineering turns it into a system.
+## Scene 01 — Identity and promise (00:00–00:04)
 
-## Scene 02 — n8n / AI pipeline (00:04–00:13)
-Voice-over: An event enters the workflow. An AI agent interprets context. An API turns the decision into action.
+Voice-over: Technology is only powerful when it solves real problems. I build software, intelligent systems and products that turn ideas into reality.
 
-## Scene 03 — Outro (00:13–00:15)
-Voice-over: Build. Automate. Think. Follow the experiments.
+On-screen: HAKIMDEV STUDIO / EPISODE 01 / ENGINEERING WHAT'S NEXT.
 
-Add voiceover.mp3 and music.mp3 to the matching public/content folder before final mix.
+## Scene 02 — What this channel delivers (00:04–00:13)
+
+Voice-over: Here, we explore software engineering, AI agents, n8n automation and product engineering — with practical builds, clear architecture and measurable outcomes.
+
+On-screen: EVENT → AI AGENT → API ACTION. Build. Automate. Ship.
+
+## Scene 03 — Editorial signature (00:13–00:15)
+
+Voice-over: Build with intent. Welcome to HakimDev.
+
+On-screen: BUILD. AUTOMATE. THINK. / HAKIMDEV.
+
+## Production assets
+
+Place the approved voiceover.mp3 and licensed music.mp3 in the mirrored public/content/2026-12/W52/2026-12-23_pilot-architecture/ directory. Confirm the final voice-over duration, music ducking, loudness and caption timing before master export.
