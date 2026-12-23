@@ -1,5 +1,5 @@
 import React from "react";
-import {AbsoluteFill, Audio, Sequence, useVideoConfig} from "remotion";
+import {AbsoluteFill, Sequence, useVideoConfig} from "remotion";
 import type {EpisodeCompositionProps} from "../../../../lib/episode-types";
 import {VoiceoverTrack} from "../../../../design-system/audio/VoiceoverTrack";
 import Scene01 from "./scenes/Scene01_Hook3D";
