@@ -139,6 +139,8 @@ Use this fact sheet when recording. The shipped code and UI take precedence over
 ---
 
 # J02 — Tuesday 2026-12-29
+
+**Remotion implementation:** [`src/content/2026-12/W53/2026-12-29_min-silence-duration/`](../../src/content/2026-12/W53/2026-12-29_min-silence-duration/) · Composition ID: `2026-12-29-min-silence-duration-9x16` · Narration asset: `public/content/2026-12/W53/2026-12-29_min-silence-duration/voiceover.mp3` (recording still required).
 ## Satellite 1: The One Setting That Stops Silence Detection From Cutting Every Pause
 
 **Format:** 9:16 · 25–35 seconds · **Related Video:** J01  
