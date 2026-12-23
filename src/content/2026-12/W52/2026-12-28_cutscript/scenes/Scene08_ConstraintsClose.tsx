@@ -1,7 +1,7 @@
 import React from "react";
 import {AbsoluteFill, interpolate, useCurrentFrame} from "remotion";
 import {DirectorCamera, easing} from "@/engine";
-import {C, Footer, Heading, Kicker, Panel, Reveal, Tag} from "./SceneKit";
+import {C, Footer, Heading, Kicker, Panel, Tag} from "./SceneKit";
 
 const Scene08_ConstraintsClose: React.FC = () => {
   const f = useCurrentFrame();
