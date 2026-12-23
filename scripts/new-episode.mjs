@@ -82,7 +82,7 @@ try { monthSource = await fs.readFile(monthIndex, "utf8"); } catch {}
 if (!monthSource.includes('import type {EpisodeDefinition}')) monthSource = 'import type {EpisodeDefinition} from "../../lib/episode-types";\n' + monthSource;
 const importLine = `import {episodeDefinition as ${pascal}} from "./${week}/${id}/episode";`;
 if (!monthSource.includes(importLine)) monthSource += `\n${importLine}\n`;
-const arrayMatch = monthSource.match(/export const episodes: EpisodeDefinition\[\] = \[([\s\S]*?)\];/);
+const arrayMatch = monthSource.match(/export const episodes\s*:\s*EpisodeDefinition\[\]\s*=\s*\[([\s\S]*?)\];/);
 const existing = arrayMatch ? arrayMatch[1].split(",").map((item) => item.trim()).filter(Boolean) : [];
 if (!existing.includes(pascal)) existing.push(pascal);
 monthSource = monthSource.replace(/export const episodes\s*:\s*EpisodeDefinition\[\]\s*=\s*\[[\s\S]*?\];/, "");
