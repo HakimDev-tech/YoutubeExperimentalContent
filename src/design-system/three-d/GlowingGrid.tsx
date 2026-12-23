@@ -1,1 +1,1 @@
-import React from "react";export const GlowingGrid:React.FC<{size?:number}>=({size=24})=><gridHelper args={[size,size,"#06B6D4","#27272A"]} position={[0,-2.2,0]}/>;
+import React from "react";export const GlowingGrid:React.FC<{size?:number}>=({size=24})=><gridHelper args={[size,size,"#06B6D4","#27272A"]} position={[0,0,-1.5]} rotation={[Math.PI/2,0,0]}/>;
