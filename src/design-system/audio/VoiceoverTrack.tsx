@@ -1,0 +1,1 @@
+import React from "react";import {Audio} from "remotion";export const VoiceoverTrack:React.FC<{src:string;volume?:number}>=({src,volume=1})=><Audio src={src} volume={volume}/>;
