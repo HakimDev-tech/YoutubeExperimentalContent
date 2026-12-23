@@ -1,5 +1,5 @@
 import React from "react";
-import Prism from "prismjs";
+import Prism, {type Token} from "prismjs";
 import "prismjs/components/prism-typescript";
 import "prismjs/components/prism-javascript";
 import {interpolate, useCurrentFrame} from "remotion";
@@ -28,12 +28,12 @@ const palette: Record<string, string> = {
 const TokenLine: React.FC<{code: string; language: "typescript" | "javascript"}> = ({code, language}) => {
   const grammar = Prism.languages[language] ?? Prism.languages.typescript ?? Prism.languages.javascript;
   const tokens = Prism.tokenize(code, grammar);
-  const render = (items: (string | Prism.Token)[], keyPrefix: string): React.ReactNode =>
+  const render = (items: (string | Token)[], keyPrefix: string): React.ReactNode =>
     items.map((token, index) => {
       if (typeof token === "string") return <React.Fragment key={keyPrefix + index}>{token}</React.Fragment>;
       const tokenType = Array.isArray(token.type) ? token.type[0] : token.type;
       const color = palette[tokenType] ?? (tokenType === "operator" ? palette.operator : palette.plain);
-      const content = Array.isArray(token.content) ? render(token.content as (string | Prism.Token)[], keyPrefix + index + "-") : token.content as string;
+      const content = Array.isArray(token.content) ? render(token.content as (string | Token)[], keyPrefix + index + "-") : token.content as string;
       return <span key={keyPrefix + index} style={{color}}>{content}</span>;
     });
   return <>{render(tokens, "t")}</>;
