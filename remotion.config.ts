@@ -1,6 +1,6 @@
 import {Config} from "@remotion/cli/config";
 
-// Default YouTube master profile. The draft CLI profile overrides CRF and preset.
+// Default YouTube master profile. Draft CLI flags override CRF and x264 preset.
 Config.setVideoImageFormat("jpeg");
 Config.setOverwriteOutput(true);
 Config.setCodec("h264");
@@ -10,3 +10,13 @@ Config.setX264Preset("slow");
 Config.setAudioBitrate("320k");
 Config.setConcurrency("50%");
 Config.setChromiumOpenGlRenderer("angle");
+
+// Remotion does not expose an H.264 profile option directly. This pinned
+// FFmpeg override forces High profile only on libx264 encoding commands.
+// Revalidate this hook whenever the Remotion version is upgraded.
+Config.overrideFfmpegCommand(({args}) => {
+  if (args.includes("libx264")) {
+    args.splice(args.length - 1, 0, "-profile:v", "high");
+  }
+  return args;
+});
