@@ -54,4 +54,4 @@ npm run render:pilot
 
 ## Determinism & asset policy
 
-Animations must derive from Remotion's frame clock. Avoid wall-clock time, unseeded randomness and external network dependencies in render-critical paths. DOM is preferred for sharp UI and text; R3F is reserved for spatial geometry, particles, lighting and post-processing. Large media files are excluded from Git by default; use Git LFS or object storage if versioning is required. Local fonts and global SFX belong in `public/brand` with license files.
+Animations must derive from Remotion's frame clock. Avoid wall-clock time, unseeded randomness and external network dependencies in render-critical paths. DOM is preferred for sharp UI and text; R3F is reserved for spatial geometry, particles, lighting and post-processing. Large media files are excluded from Git by default; use Git LFS or object storage if versioning is required. Optional local font binaries belong in `public/brand`; import `src/design-system/theme/fonts.css` after adding the exact font files. Until then, the default bundle uses system fallbacks. Keep global SFX and license files in `public/brand`.
