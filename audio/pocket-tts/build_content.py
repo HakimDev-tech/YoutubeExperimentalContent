@@ -2,8 +2,6 @@
 """Build one complete content asset: Pocket TTS narration + Remotion video render."""
 import argparse
 import json
-import os
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -74,6 +72,9 @@ def build_asset(path, quality, resolution, force_audio, dry_run):
     else:
         scale, crf, preset = ("2" if resolution == "4k" else "1"), "16", "slow"
 
+    if not dry_run:
+        OUT_DIR.mkdir(parents=True, exist_ok=True)
+
     for aspect in config["render_formats"]:
         composition_id = f"{asset.replace('_', '-')}-{aspect}"
         output = OUT_DIR / f"{asset}_{aspect}_{quality.upper()}.mp4"
@@ -85,6 +86,8 @@ def build_asset(path, quality, resolution, force_audio, dry_run):
         if quality == "master":
             command.append("--audio-bitrate=320k")
         execute(command, dry_run)
+        if not dry_run and (not output.is_file() or output.stat().st_size == 0):
+            raise RuntimeError(f"Remotion did not produce a valid output: {output}")
         print(f"= Video output: {output.relative_to(ROOT)}", flush=True)
 
 

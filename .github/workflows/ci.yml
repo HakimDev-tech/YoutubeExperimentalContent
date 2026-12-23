@@ -19,13 +19,11 @@ jobs:
         run: npm ci --no-audit --no-fund
       - name: Test episode scaffolder
         run: npm run new:ep -- --slug="ci-smoke" --pillar="n8n" --format="both"
-      - name: Validate Pocket TTS pipeline and configs
+      - name: Validate unified content pipeline and configs
         run: |
           python3 -m py_compile audio/pocket-tts/build_audio.py audio/pocket-tts/trim_wav_tail.py audio/pocket-tts/build_content.py
           python3 -c "import json,pathlib; cs=[json.loads(p.read_text()) for p in pathlib.Path('audio/pocket-tts/configs').glob('*.json')]; assert len(cs)==7; assert all(c.get('render_formats') for c in cs)"
-        run: |
-          python3 -m py_compile audio/pocket-tts/build_audio.py audio/pocket-tts/trim_wav_tail.py
-          python3 -c "import json,pathlib; [json.loads(p.read_text()) for p in pathlib.Path('audio/pocket-tts/configs').glob('*.json')]"
+          python3 audio/pocket-tts/build_content.py --all --dry-run
       - name: Type check
         run: npm run typecheck
       - name: Lint
