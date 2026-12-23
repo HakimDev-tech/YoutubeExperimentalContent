@@ -1,5 +1,5 @@
 import React from "react";
-import Prism, {type Token} from "prismjs";
+import Prism, {type Grammar, type Token} from "prismjs";
 import "prismjs/components/prism-typescript";
 import "prismjs/components/prism-javascript";
 import {interpolate, useCurrentFrame} from "remotion";
@@ -26,7 +26,7 @@ const palette: Record<string, string> = {
 };
 
 const TokenLine: React.FC<{code: string; language: "typescript" | "javascript"}> = ({code, language}) => {
-  const grammar = Prism.languages[language] ?? Prism.languages.typescript ?? Prism.languages.javascript;
+  const grammar = (Prism.languages[language] ?? Prism.languages.typescript ?? Prism.languages.javascript) as Grammar;
   const tokens = Prism.tokenize(code, grammar);
   const render = (items: (string | Token)[], keyPrefix: string): React.ReactNode =>
     items.map((token, index) => {
