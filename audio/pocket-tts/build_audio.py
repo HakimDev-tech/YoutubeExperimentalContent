@@ -63,7 +63,7 @@ def build(path):
   trim_tail(clean); speech=duration(clean); pad=float(s["pad_seconds"])
   run(["ffmpeg","-hide_banner","-loglevel","error","-y","-i",str(clean),"-af",f"apad=pad_dur={pad:.3f}","-ar",str(RATE),"-ac","1","-c:a","pcm_s16le",str(padded)])
   rows.append({"key":s["key"],"text":text,"speech":speech,"padded":duration(padded)}); pads.append(padded)
- concat=work/"concat.txt"; concat.write_text("".join("file '"+str(x.resolve()).replace("'","'\\\\''")+"'\n" for x in pads))
+ concat=work/"concat.txt"; concat.write_text("".join("file '" + str(x.resolve()) + "'\n" for x in pads))
  target=ROOT/c["public_audio"]; target.parent.mkdir(parents=True,exist_ok=True); tmp=target.with_name(target.stem+".next"+target.suffix); tmp.unlink(missing_ok=True)
  run(["ffmpeg","-hide_banner","-loglevel","error","-y","-f","concat","-safe","0","-i",str(concat),"-af",f"loudnorm=I={LUFS}:TP={PEAK}:LRA=7:linear=false,aresample=48000,aformat=sample_fmts=s16:channel_layouts=mono","-ar",str(RATE),"-ac","1","-c:a","pcm_s16le",str(tmp)])
  total=duration(tmp)
