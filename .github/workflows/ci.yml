@@ -18,8 +18,11 @@ jobs:
         run: |
           corepack enable
           corepack prepare pnpm@10.34.9 --activate
+      - name: Prepare pnpm lockfile from the committed npm lockfile when needed
+        run: |
+          if [ ! -f pnpm-lock.yaml ]; then pnpm import; fi
       - name: Install dependencies
-        run: pnpm install --no-frozen-lockfile --no-audit --no-fund
+        run: pnpm install --frozen-lockfile --no-audit --no-fund
       - name: Test episode scaffolder
         run: pnpm run new:ep --slug="ci-smoke" --pillar="n8n" --format="both"
       - name: Validate unified content pipeline and configs
