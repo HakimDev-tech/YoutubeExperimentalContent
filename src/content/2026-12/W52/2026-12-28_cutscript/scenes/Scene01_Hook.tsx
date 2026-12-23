@@ -1,7 +1,7 @@
 import React from "react";
 import {AbsoluteFill, interpolate, useCurrentFrame} from "remotion";
 import {DirectorCamera, easing} from "@/engine";
-import {C, Footer, Heading, Kicker, Panel, Reveal, Tag, Waveform} from "./SceneKit";
+import {C, Footer, Heading, Kicker, Panel, Tag, Waveform} from "./SceneKit";
 
 const Scene01_Hook: React.FC = () => {
   const f = useCurrentFrame();
