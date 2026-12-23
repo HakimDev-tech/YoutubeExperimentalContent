@@ -1,16 +1,16 @@
 {
-  "name": "youtube-experimental-content",
+  "name": "hakimdev-studio",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Industrial, code-driven video production system built with Remotion.",
-  "engines": {
-    "node": ">=20.19.0"
-  },
+  "description": "HakimDev Studio — code-driven video production for software engineering, AI systems, automation and product engineering.",
+  "engines": {"node": ">=20.19.0"},
   "scripts": {
     "dev": "remotion studio src/index.ts",
     "build": "remotion bundle src/index.ts",
-    "render:pilot": "remotion render src/index.ts 2026-12-23-pilot-architecture-16x9 out/pilot-architecture.mp4",
+    "render:hq": "node scripts/render-episode.mjs --quality=master",
+    "render:draft": "node scripts/render-episode.mjs --quality=draft",
+    "render:ep": "node scripts/render-episode.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src scripts --max-warnings=0",
     "format": "prettier --write .",
