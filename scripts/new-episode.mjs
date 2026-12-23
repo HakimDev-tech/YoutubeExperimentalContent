@@ -42,7 +42,7 @@ await writeNew(path.join(source, "schema.ts"), `import {z} from "zod";
 import {getAudioDurationInSeconds} from "@remotion/media-utils";
 import {staticFile} from "remotion";
 import {episodeAsset} from "../../../../lib/asset-path";
-export const episodeSchema = z.object({aspectRatio: z.enum(["16:9", "9:16"])});
+export const episodeSchema = z.object({aspectRatio: z.enum(["16:9", "9:16"]), voiceoverSrc: z.string().nullable().optional()});
 export type EpisodeProps = z.infer<typeof episodeSchema>;
 export const episodeMeta = {
   id: "${id}", title: "${slug.replace(/-/g, " ")}", pillar: "${pillar}" as const,
@@ -51,23 +51,28 @@ export const episodeMeta = {
 };
 export const calculateEpisodeMetadata = async ({props}: {props: EpisodeProps}) => {
   let durationInFrames = episodeMeta.fallbackDurationInSeconds * episodeMeta.fps;
-  try { const seconds = await getAudioDurationInSeconds(staticFile(episodeMeta.audio)); if (Number.isFinite(seconds) && seconds > 0) durationInFrames = Math.ceil(seconds * episodeMeta.fps); }
-  catch { /* Voice-over not recorded: keep fallback duration. */ }
-  return {durationInFrames, props};
+  let voiceoverSrc: string | null = null;
+  try {
+    const src = staticFile(episodeMeta.audio);
+    const seconds = await getAudioDurationInSeconds(src);
+    if (Number.isFinite(seconds) && seconds > 0) { durationInFrames = Math.ceil(seconds * episodeMeta.fps); voiceoverSrc = src; }
+  } catch { /* Voice-over not recorded: keep fallback duration. */ }
+  return {durationInFrames, props: {...props, voiceoverSrc}};
 };
 `);
 await writeNew(path.join(source, "index.tsx"), `import React from "react";
 import {AbsoluteFill} from "remotion";
 import type {EpisodeCompositionProps} from "../../../../lib/episode-types";
 import {SpatialGrid} from "../../../../design-system/primitives/SpatialGrid";
-export const ${pascal}: React.FC<EpisodeCompositionProps> = () => <AbsoluteFill style={{background:"#09090B",color:"#FAFAFA",alignItems:"center",justifyContent:"center"}}><SpatialGrid/><div style={{fontSize:64,fontWeight:800,zIndex:1}}>${slug.replace(/-/g, " ")}</div></AbsoluteFill>;
+import {VoiceoverTrack} from "../../../../design-system/audio/VoiceoverTrack";
+export const ${pascal}: React.FC<EpisodeCompositionProps> = ({voiceoverSrc}) => <AbsoluteFill style={{background:"#09090B",color:"#FAFAFA",alignItems:"center",justifyContent:"center"}}>{voiceoverSrc ? <VoiceoverTrack src={voiceoverSrc}/> : null}<SpatialGrid/><div style={{fontSize:64,fontWeight:800,zIndex:1}}>${slug.replace(/-/g, " ")}</div></AbsoluteFill>;
 `);
 await writeNew(path.join(source, "episode.ts"), `import type {EpisodeDefinition} from "../../../../lib/episode-types";
 import {${pascal}} from "./index";
 import {episodeMeta, calculateEpisodeMetadata, episodeSchema} from "./schema";
 export const episodeDefinition: EpisodeDefinition = {
   id: "${id}", title: episodeMeta.title, pillar: episodeMeta.pillar, week: "${week}",
-  component: ${pascal}, defaultProps: {aspectRatio: "${formats[0]}"},
+  component: ${pascal}, defaultProps: {aspectRatio: "${formats[0]}", voiceoverSrc: null},
   durationInFrames: episodeMeta.fallbackDurationInSeconds * episodeMeta.fps,
   fps: episodeMeta.fps, formats: [...episodeMeta.formats], schema: episodeSchema, calculateMetadata: calculateEpisodeMetadata
 };
