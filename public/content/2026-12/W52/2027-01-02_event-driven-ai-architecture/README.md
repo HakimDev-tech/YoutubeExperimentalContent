@@ -1,0 +1,1 @@
+Public assets for Event-Driven AI Architecture in 30 Seconds. Place final narration at `voiceover.mp3` and approved captions at `captions.json`.

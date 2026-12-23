@@ -1,0 +1,1 @@
+Week 01 public assets. English narration and captions only. Each episode folder expects `voiceover.mp3` and `captions.json`.

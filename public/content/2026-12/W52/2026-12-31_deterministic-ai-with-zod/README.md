@@ -1,0 +1,1 @@
+Public assets for Make AI Output Deterministic with Zod. Place final narration at `voiceover.mp3` and approved captions at `captions.json`.

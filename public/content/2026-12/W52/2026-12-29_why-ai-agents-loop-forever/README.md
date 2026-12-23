@@ -1,0 +1,1 @@
+Public assets for Why AI Agents Loop Forever (And How to Stop Them). Place final narration at `voiceover.mp3` and approved captions at `captions.json`.

@@ -1,0 +1,1 @@
+Public assets for n8n vs TypeScript: The Automation Decision Rule. Place final narration at `voiceover.mp3` and approved captions at `captions.json`.

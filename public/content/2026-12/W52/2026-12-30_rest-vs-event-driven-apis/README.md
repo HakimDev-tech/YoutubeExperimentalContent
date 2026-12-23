@@ -1,0 +1,1 @@
+Public assets for REST vs Event-Driven APIs: When to Stop Waiting. Place final narration at `voiceover.mp3` and approved captions at `captions.json`.

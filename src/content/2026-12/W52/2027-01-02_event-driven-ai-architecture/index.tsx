@@ -1,0 +1,2 @@
+import {createShortComposition} from "../short-kit";
+export const EventDrivenAiArchitecture=createShortComposition({hook:"STOP BUILDING YOUR AGENT AS ONE FUNCTION.",first:"An event-driven agent starts with",body:"a durable job, a queue, and a bounded worker.",code:"API → validate → persist job → queue\nworker → model → tool registry\nresult → event store → observable state",proof:"Separate acceptance, execution, and recovery. Every transition needs an owner.",loop:"The architecture changes when you stop",ending:"building your agent as one function.",color:"#8B5CF6"});

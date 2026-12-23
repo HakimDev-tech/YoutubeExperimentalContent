@@ -1,0 +1,1 @@
+Public assets for Episode 01 — AI Agent Architecture. Place final narration at `voiceover.mp3` and approved captions at `captions.json`.

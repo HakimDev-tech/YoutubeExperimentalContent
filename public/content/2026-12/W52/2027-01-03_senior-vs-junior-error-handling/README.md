@@ -1,0 +1,1 @@
+Public assets for Senior vs Junior Error Handling in Backend Systems. Place final narration at `voiceover.mp3` and approved captions at `captions.json`.
