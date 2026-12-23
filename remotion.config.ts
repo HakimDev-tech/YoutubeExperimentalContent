@@ -1,8 +1,7 @@
 import path from "node:path";
-import {fileURLToPath} from "node:url";
 import {Config} from "@remotion/cli/config";
 
-const rootDir = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = process.cwd();
 
 // Default YouTube master profile. Draft CLI flags override CRF and x264 preset.
 Config.setVideoImageFormat("jpeg");
