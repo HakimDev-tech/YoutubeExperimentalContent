@@ -19,7 +19,7 @@
     "format:check": "prettier --check .",
     "new:ep": "node scripts/new-episode.mjs",
     "build:ci": "remotion bundle src/index.ts --gl=swangle",
-    "render:pilot:ci": "remotion render src/index.ts 2026-12-23-pilot-architecture-16x9 out/pilot-hook-smoke.mp4 --gl=swangle --frames=0-1 && remotion render src/index.ts 2026-12-23-pilot-architecture-16x9 out/pilot-pipeline-smoke.mp4 --gl=swangle --frames=240-241 && remotion render src/index.ts 2026-12-23-pilot-architecture-16x9 out/pilot-outro-smoke.mp4 --gl=swangle --frames=780-781"
+    "render:pilot:ci": "remotion render src/index.ts 2026-12-23-pilot-architecture-16x9 out/pilot-hook-smoke.mp4 --gl=swangle --frames=0-1 && remotion render src/index.ts 2026-12-23-pilot-architecture-16x9 out/pilot-engine-code-smoke.mp4 --gl=swangle --frames=420-421 && remotion render src/index.ts 2026-12-23-pilot-architecture-16x9 out/pilot-engine-vector-smoke.mp4 --gl=swangle --frames=600-601 && remotion render src/index.ts 2026-12-23-pilot-architecture-16x9 out/pilot-outro-smoke.mp4 --gl=swangle --frames=780-781"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",
