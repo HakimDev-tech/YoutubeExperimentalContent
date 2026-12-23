@@ -16,7 +16,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "new:ep": "node scripts/new-episode.mjs",
-    "build:ci": "remotion bundle src/index.ts --gl=swangle"
+    "build:ci": "remotion bundle src/index.ts --gl=swangle",
+    "render:pilot:ci": "remotion render src/index.ts 2026-12-23-pilot-architecture-16x9 out/pilot-smoke.mp4 --gl=swangle"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",
