@@ -12,7 +12,8 @@
     "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "forceConsistentCasingInFileNames": true
+    "forceConsistentCasingInFileNames": true,
+    "types": ["node"]
   },
-  "include": ["src", "remotion.config.ts"]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "remotion.config.ts"]
 }
