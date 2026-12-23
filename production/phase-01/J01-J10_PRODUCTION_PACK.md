@@ -410,6 +410,8 @@ Use this fact sheet when recording. The shipped code and UI take precedence over
 ---
 
 # J10 — Wednesday 2027-01-06
+
+**Remotion implementation:** [`src/content/2027-01/W01/2027-01-06-deterministic-rendering/`](../../src/content/2027-01/W01/2027-01-06-deterministic-rendering/) · Composition ID: `2027-01-06-deterministic-rendering-9x16` · Narration asset: `public/content/2027-01/W01/2027-01-06_deterministic-rendering/voiceover.mp3` (recording still required).
 ## Native 1: Deterministic Rendering Is a Debugging Advantage
 
 **Format:** 9:16 · 25–40 seconds · standalone Native  
