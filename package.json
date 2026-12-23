@@ -3,9 +3,15 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.34.9",
   "description": "HakimDev Studio — code-driven video production for software engineering, AI systems, automation and product engineering.",
   "engines": {
     "node": ">=20.19.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
   },
   "scripts": {
     "dev": "remotion studio src/index.ts",
