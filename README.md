@@ -23,6 +23,8 @@ Studio navigation is organized as **month → ISO week → episode → aspect ra
 npm run render:pilot
 ```
 
+CI uses `npm run build:ci` with the software WebGL backend (`swangle`) because hosted GitHub Actions runners do not provide a GPU. Local Studio/render defaults to ANGLE for R3F.
+
 The pilot is 15 seconds at 60 FPS (900 frames). When a valid `voiceover.mp3` is added to the mirrored public asset folder, `calculateMetadata` reads its duration. If the file is absent or unreadable, the composition safely falls back to 15 seconds.
 
 ## Generate an episode
