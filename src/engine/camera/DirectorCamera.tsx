@@ -23,14 +23,14 @@ interface DirectorCameraProps {
 
 const sample = (frames: readonly CameraKeyframe[], frame: number, key: keyof CameraKeyframe, fallback: number, ease: Easing) => {
   if (frames.length === 0) return fallback;
-  if (frame <= frames[0].atFrame) return frames[0][key] as number ?? fallback;
+  if (frame <= frames[0].atFrame) return frames[0][key] ?? fallback;
   const last = frames[frames.length - 1];
   if (frame >= last.atFrame) return last[key] as number ?? fallback;
   const index = frames.findIndex((item, i) => i < frames.length - 1 && frame >= item.atFrame && frame <= frames[i + 1].atFrame);
   const from = frames[index];
   const to = frames[index + 1];
-  const start = from[key] as number ?? fallback;
-  const end = to[key] as number ?? start;
+  const start = from[key] ?? fallback;
+  const end = to[key] ?? start;
   const progress = (frame - from.atFrame) / Math.max(1, to.atFrame - from.atFrame);
   return interpolate(ease(progress), [0, 1], [start, end]);
 };
