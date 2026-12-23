@@ -18,7 +18,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "new:ep": "node scripts/new-episode.mjs",
-    "build:ci": "remotion bundle src/index.ts --gl=swangle"
+    "build:ci": "remotion bundle src/index.ts --gl=swangle",
+    "render:week01:ci": "remotion render src/index.ts 2026-12-23-ai-agent-architecture-16x9 out/week01-long-smoke.mp4 --gl=swangle --frames=0-1 && remotion render src/index.ts 2026-12-29-why-ai-agents-loop-forever-9x16 out/week01-short-smoke.mp4 --gl=swangle --frames=0-1"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",
