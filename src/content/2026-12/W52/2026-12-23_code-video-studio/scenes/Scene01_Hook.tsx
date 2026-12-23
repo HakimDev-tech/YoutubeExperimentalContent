@@ -1,7 +1,7 @@
 import React from "react";
 import {AbsoluteFill,interpolate,useCurrentFrame} from "remotion";
 import {Canvas,useFrame} from "@react-three/fiber";
-import * as THREE from "three";
+import type * as THREE from "three";
 import {DirectorCamera,easing} from "@/engine";
 import {tokens} from "@/design-system/theme/tokens";
 const Core:React.FC=()=>{const ref=React.useRef<THREE.Mesh>(null);useFrame(({clock})=>{if(ref.current){ref.current.rotation.x=clock.getElapsedTime()*.18;ref.current.rotation.y=clock.getElapsedTime()*.32;}});return <mesh ref={ref}><icosahedronGeometry args={[1.15,1]}/><meshStandardMaterial color="#06B6D4" wireframe emissive="#06B6D4" emissiveIntensity={.55}/></mesh>;};
