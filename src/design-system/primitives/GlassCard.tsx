@@ -1,0 +1,1 @@
+import React from "react"; export const GlassCard:React.FC<React.PropsWithChildren<{style?:React.CSSProperties}>>=({children,style})=><div style={{border:"1px solid rgba(255,255,255,.1)",borderRadius:20,background:"rgba(24,24,27,.78)",boxShadow:"0 24px 80px #0006",...style}}>{children}</div>;
