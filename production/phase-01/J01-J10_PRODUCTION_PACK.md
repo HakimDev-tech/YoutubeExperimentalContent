@@ -212,6 +212,8 @@ Use this fact sheet when recording. The shipped code and UI take precedence over
 ---
 
 # J05 — Friday 2027-01-01
+
+**Remotion implementation:** [`src/content/2027-01/W53/2027-01-01_mvp-missing-features/`](../../src/content/2027-01/W53/2027-01-01_mvp-missing-features/) · Composition ID: `2027-01-01-mvp-missing-features-9x16` · Narration asset: `public/content/2027-01/W53/2027-01-01_mvp-missing-features/voiceover.mp3` (recording still required).
 ## Native 2: Your MVP Should Have a Deliberate Missing-Features List
 
 **Format:** 9:16 · 25–40 seconds · standalone Native  
