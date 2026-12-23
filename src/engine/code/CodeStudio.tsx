@@ -33,7 +33,7 @@ const TokenLine: React.FC<{code: string; language: "typescript" | "javascript"}>
       if (typeof token === "string") return <React.Fragment key={keyPrefix + index}>{token}</React.Fragment>;
       const tokenType = Array.isArray(token.type) ? token.type[0] : token.type;
       const color = palette[tokenType] ?? (tokenType === "operator" ? palette.operator : palette.plain);
-      const content = Array.isArray(token.content) ? render(token.content as (string | Token)[], keyPrefix + index + "-") : token.content as string;
+      const content = typeof token.content === "string" ? token.content : render(Array.isArray(token.content) ? token.content as (string | Token)[] : [token.content as Token], keyPrefix + index + "-");
       return <span key={keyPrefix + index} style={{color}}>{content}</span>;
     });
   return <>{render(tokens, "t")}</>;
@@ -87,7 +87,7 @@ export const CodeStudio: React.FC<CodeStudioProps> = ({
           const diffOpacity = mode === "diff" && added ? diffProgress : 1;
           return (
             <div key={index} style={{opacity: diffOpacity, transform: mode === "diff" && added ? `translateY(${(1 - diffProgress) * 8}px)` : "none"}}>
-              <CodeRow line={line} index={index} focused={highlighted} dimmed={mode === "focus" && highlightLines.length > 0 && !highlighted} language={language}/>
+              <CodeRow line={line} index={index} focused={highlighted} dimmed={highlightLines.length > 0 && !highlighted} language={language}/>
             </div>
           );
         })}
