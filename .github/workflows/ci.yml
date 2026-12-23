@@ -23,3 +23,5 @@ jobs:
         run: npm run lint
       - name: Bundle Remotion compositions
         run: npm run build:ci
+      - name: Render pilot smoke test
+        run: npm run render:pilot:ci
