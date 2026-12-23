@@ -386,6 +386,8 @@ Use this fact sheet when recording. The shipped code and UI take precedence over
 ---
 
 # J09 — Tuesday 2027-01-05
+
+**Remotion implementation:** [`src/content/2027-01/W01/2027-01-05-video-timeline-data/`](../../src/content/2027-01/W01/2027-01-05-video-timeline-data/) · Composition ID: `2027-01-05-video-timeline-data-9x16` · Narration asset: `public/content/2027-01/W01/2027-01-05_video-timeline-data/voiceover.mp3` (recording still required).
 ## Satellite 1: A Video Timeline Can Be a TypeScript Data Structure
 
 **Format:** 9:16 · 25–40 seconds · **Related Video:** J08  
