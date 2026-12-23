@@ -1,5 +1,5 @@
 import React from "react";
-import {AbsoluteFill, interpolate, useCurrentFrame} from "remotion";
+import {AbsoluteFill, useCurrentFrame} from "remotion";
 import {DirectorCamera, CodeStudio, VectorTrace, createDirectorTimeline, useDirectorTimeline, easing} from "@/engine";
 import {tokens} from "@/design-system/theme/tokens";
 
@@ -25,8 +25,6 @@ export const EngineShowcase: React.FC = () => {
   const {frame: directorFrame, get} = useDirectorTimeline(timeline);
   const zoomPhase = get("zoomCode")?.progress ?? 0;
   const dataPhase = get("dataFlow")?.progress ?? 0;
-  const {width, height} = {width: 1920, height: 1080};
-  const portrait = false;
 
   return (
     <AbsoluteFill style={{background: tokens.color.background, overflow: "hidden", color: "#FAFAFA"}}>
