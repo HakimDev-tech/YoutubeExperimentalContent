@@ -8,7 +8,7 @@ export type RemotionThreeJsProps = z.infer<typeof episodeSchema>;
 export const episodeMeta = {
   id: "2027-01-04_remotion-threejs",
   title: "Why I Replaced Video Editors With TypeScript (Remotion + Three.js)",
-  pillar: "web" as const,
+  pillar: "product" as const,
   fallbackDurationInSeconds: 395,
   fps: 60,
   formats: ["16:9"] as const,
