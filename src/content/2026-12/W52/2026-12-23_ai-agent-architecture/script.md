@@ -1,5 +1,5 @@
 # How to Architect a Production AI Agent System
-**HK Labs · Episode 01 · English voice-over · 16:9 · 60 FPS · Target runtime: 3:52**
+**HK Labs · Episode 01 · English voice-over · 16:9 · 60 FPS · Target runtime: approximately 4:20**
 
 > Editorial note: this is a reference architecture, not a claim that a particular production deployment is live. The code excerpts are illustrative TypeScript using Zod and a BullMQ-style queue contract. Verify package versions and APIs against the implementation before recording a literal screen capture.
 
@@ -34,7 +34,7 @@
 
 **Visual / SFX:** VectorTrace builds API → validator → durable job → queue → worker → tool registry → event store. Nodes lock with restrained clicks. Amber retry branch; red terminal-failure branch.
 
-## Act 4 — The code that matters (02:12–03:24)
+## Act 4 — The code that matters (02:12–03:55)
 **[02:12]** Here is the boundary that prevents a plausible model response from becoming an unsafe command. First, define the contract.
 
 **[02:20]** The request is parsed before enqueueing. The job identifier is also the queue's deduplication key. That does not magically make every downstream action exactly-once, but it gives the worker a stable identity to enforce idempotency.
@@ -45,11 +45,13 @@
 
 **[03:14]** A retry policy also needs a maximum attempt count, exponential backoff and jitter. Record the error class and attempt number, not only a stack trace. That lets an operator distinguish a dependency outage from a bad request.
 
+**[03:30]** Finally, distinguish job state from execution state. A job can be queued, running, retrying, completed, or failed; persist each transition with a version check so two workers cannot overwrite one another. Correlate traces with the same job identifier across the API, queue, model call, and tool execution. Store the input hash, attempt count, timestamps, and typed failure reason. When a worker crashes, another worker can safely reclaim an expired lease, inspect the last durable state, and continue within the same step budget. That is recovery, not an uncontrolled replay.
+
 **Visual / SFX:** CodeStudio reveals the Zod schema, queue enqueue call, and bounded worker loop in three focused shots. Key clicks at 02:20, 02:43 and 03:04. Camera pushes toward validation and step-limit lines.
 
-## Act 5 — Engineering rules and outro (03:24–03:52)
-**[03:24]** Production agents need boring guarantees: durable state, validated inputs, bounded execution, idempotent tools, classified errors, observable transitions, and a human approval gate for consequential actions.
+## Act 5 — Engineering rules and outro (03:55–04:23)
+**[03:55]** Production agents need boring guarantees: durable state, validated inputs, bounded execution, idempotent tools, classified errors, observable transitions, and a human approval gate for consequential actions.
 
-**[03:40]** Use the model for ambiguity. Use your system for control. This is HK Labs. Build systems that fail predictably.
+**[04:11]** Use the model for ambiguity. Use your system for control. This is HK Labs. Build systems that fail predictably.
 
 **Visual / SFX:** Architecture settles into a green observable flow. Final low-frequency resolve; HK Labs wordmark appears only after the technical payoff.
