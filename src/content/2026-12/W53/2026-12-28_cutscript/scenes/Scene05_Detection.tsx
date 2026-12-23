@@ -8,8 +8,9 @@ const detectionCode = [
   "const releaseDb = Math.max(-90, attackDb - 4);",
   "const minSilenceBins = Math.max(1,",
   "  Math.round((state.minSilenceMs / 1000) / state.binDuration));",
+  "const minSpeechSec = state.minSpeechMs / 1000;",
   "const paddingSec = state.paddingMs / 1000;",
-].join("\\n");
+].join("\n");
 
 const Scene05_Detection: React.FC = () => {
   const f = useCurrentFrame();
@@ -28,6 +29,7 @@ const Scene05_Detection: React.FC = () => {
             {label: "ATTACK THRESHOLD", value: "-34 dB", note: "Default state", color: C.cyan},
             {label: "RELEASE THRESHOLD", value: "-38 dB", note: "4 dB below attack", color: C.violet},
             {label: "MINIMUM SILENCE", value: "400 ms", note: "Short gaps are bridged", color: C.amber},
+            {label: "MIN SPEECH / ANTI-CLICK", value: "120 ms", note: "Filters tiny speech regions", color: C.green},
             {label: "BREATHING PADDING", value: "120 ms", note: "Preserves boundary room", color: C.green},
           ].map((item, i) => <Reveal key={item.label} at={i * 20}><Panel accent={item.color} style={{padding: 17, display: "flex", justifyContent: "space-between", alignItems: "center"}}>
             <div><div style={{fontFamily: "monospace", fontSize: 13, color: item.color}}>{item.label}</div><div style={{fontSize: 14, color: C.muted, marginTop: 6}}>{item.note}</div></div>
