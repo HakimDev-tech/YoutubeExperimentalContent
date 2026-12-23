@@ -1,1 +1,9 @@
-import React from "react"; export const GlassCard:React.FC<React.PropsWithChildren<{style?:React.CSSProperties}>>=({children,style})=><div style={{border:"1px solid rgba(255,255,255,.1)",borderRadius:20,background:"rgba(24,24,27,.78)",boxShadow:"0 24px 80px #0006",...style}}>{children}</div>;
+import React from "react";
+import {clsx} from "clsx";
+import {twMerge} from "tailwind-merge";
+
+export const GlassCard: React.FC<React.PropsWithChildren<{className?: string; style?: React.CSSProperties}>> = ({children, className, style}) => (
+  <div className={twMerge(clsx("rounded-2xl border border-white/10 bg-zinc-900/75 shadow-2xl backdrop-blur-xl", className))} style={style}>
+    {children}
+  </div>
+);
