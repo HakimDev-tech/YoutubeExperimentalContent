@@ -1,8 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { ChannelIntro } from "../scenes/intro/ChannelIntro";
-
-const ShortWorkflow: React.FC = () => <ChannelIntro />;
+import { ShortWorkflow } from "../scenes/automation/ShortWorkflow";
 
 export const RemotionRoot: React.FC = () => (
   <>
