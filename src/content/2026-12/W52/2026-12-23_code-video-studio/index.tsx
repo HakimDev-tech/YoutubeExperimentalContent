@@ -1,0 +1,12 @@
+import React from "react";
+import {AbsoluteFill,Sequence} from "remotion";
+import type {EpisodeCompositionProps} from "../../../../lib/episode-types";
+import {VoiceoverTrack} from "../../../../design-system/audio/VoiceoverTrack";
+import {createDirectorTimeline,useDirectorTimeline} from "@/engine";
+import Scene01_Hook from "./scenes/Scene01_Hook";
+import Scene02_Architecture from "./scenes/Scene02_Architecture";
+import Scene03_Engine from "./scenes/Scene03_Engine";
+import Scene04_Automation from "./scenes/Scene04_Automation";
+import Scene05_Outro from "./scenes/Scene05_Outro";
+const timeline=createDirectorTimeline().add("hook",1200).add("architecture",2700).add("engine",3300).add("automation",2400).add("outro",1200);
+export const CodeVideoStudio:React.FC<EpisodeCompositionProps>=({voiceoverSrc})=>{const {get,durationInFrames}=useDirectorTimeline(timeline);return <AbsoluteFill style={{background:"#09090B",overflow:"hidden"}}>{voiceoverSrc?<VoiceoverTrack src={voiceoverSrc}/>:null}<Sequence from={0} durationInFrames={1200}><Scene01_Hook/></Sequence><Sequence from={1200} durationInFrames={2700}><Scene02_Architecture/></Sequence><Sequence from={3900} durationInFrames={3300}><Scene03_Engine/></Sequence><Sequence from={7200} durationInFrames={2400}><Scene04_Automation/></Sequence><Sequence from={9600} durationInFrames={1200}><Scene05_Outro/></Sequence><div style={{position:"absolute",right:42,bottom:28,fontFamily:"monospace",fontSize:13,color:"#71717A"}}>HAKIMDEV STUDIO · {get("outro")?.active?"05 / VISION":get("automation")?.active?"04 / AUTOMATION":get("engine")?.active?"03 / ENGINE":get("architecture")?.active?"02 / ARCHITECTURE":"01 / HOOK"} · {durationInFrames.toLocaleString("en-US")} FR</div></AbsoluteFill>;};
