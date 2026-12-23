@@ -2,6 +2,7 @@
 """Build configured assets: Pocket TTS narration followed by Remotion rendering."""
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -16,7 +17,11 @@ OUT_DIR = ROOT / "out"
 def execute(command, dry_run=False):
     print("+ " + " ".join(str(x) for x in command), flush=True)
     if not dry_run:
-        subprocess.run(command, cwd=ROOT, check=True)
+        if os.name == "nt" and command[0] == "pnpm":
+            # pnpm is commonly exposed as pnpm.cmd on Windows; run it through cmd.exe.
+            subprocess.run(subprocess.list2cmdline(command), cwd=ROOT, check=True, shell=True)
+        else:
+            subprocess.run(command, cwd=ROOT, check=True)
 
 
 def load_configs(asset, all_assets):
