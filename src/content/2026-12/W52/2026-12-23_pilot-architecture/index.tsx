@@ -3,7 +3,7 @@ import {AbsoluteFill, Sequence, useVideoConfig} from "remotion";
 import type {EpisodeCompositionProps} from "../../../../lib/episode-types";
 import {VoiceoverTrack} from "../../../../design-system/audio/VoiceoverTrack";
 import Scene01 from "./scenes/Scene01_Hook3D";
-import Scene02 from "./scenes/Scene02_N8nPipeline";
+import Scene02 from "./scenes/EngineShowcase";
 import Scene03 from "./scenes/Scene03_Outro";
 
 export const PilotArchitecture: React.FC<EpisodeCompositionProps> = ({voiceoverSrc}) => {
