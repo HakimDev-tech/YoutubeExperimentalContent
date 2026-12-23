@@ -6,9 +6,9 @@ import { WorkflowNode, WorkflowNodeData } from "../../components/workflow/Workfl
 import { theme } from "../../theme/theme";
 
 const nodes: WorkflowNodeData[] = [
-  { label: "TRIGGER", detail: "webhook.event", color: theme.colors.automation, icon: "↗" },
-  { label: "AI AGENT", detail: "reasoning.core", color: theme.colors.ai, icon: "✳" },
-  { label: "OUTPUT", detail: "action.complete", color: theme.colors.web, icon: "⌁" }
+  { label: "TRIGGER", detail: "webhook.event", color: theme.colors.automation, icon: "webhook" },
+  { label: "AI AGENT", detail: "reasoning.core", color: theme.colors.ai, icon: "brain" },
+  { label: "OUTPUT", detail: "action.complete", color: theme.colors.web, icon: "send" }
 ];
 
 export const ChannelIntro: React.FC = () => {
