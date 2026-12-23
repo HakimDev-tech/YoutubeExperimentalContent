@@ -6,9 +6,9 @@ import { WorkflowNode, WorkflowNodeData } from "../../components/workflow/Workfl
 import { theme } from "../../theme/theme";
 
 const steps: WorkflowNodeData[] = [
-  { label: "WEBHOOK", detail: "event.received", color: theme.colors.automation, icon: "↗" },
-  { label: "AI AGENT", detail: "context + reasoning", color: theme.colors.ai, icon: "✳" },
-  { label: "ACTION", detail: "result.delivered", color: theme.colors.web, icon: "⌁" }
+  { label: "WEBHOOK", detail: "event.received", color: theme.colors.automation, icon: "webhook" },
+  { label: "AI AGENT", detail: "context + reasoning", color: theme.colors.ai, icon: "brain" },
+  { label: "ACTION", detail: "result.delivered", color: theme.colors.web, icon: "send" }
 ];
 
 export const ShortWorkflow: React.FC = () => {
