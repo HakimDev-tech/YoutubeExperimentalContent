@@ -260,6 +260,8 @@ Use this fact sheet when recording. The shipped code and UI take precedence over
 ---
 
 # J07 — Sunday 2027-01-03
+
+**Remotion implementation:** [`src/content/2027-01/W53/2027-01-03-validate-before-code/`](../../src/content/2027-01/W53/2027-01-03-validate-before-code/) · Composition ID: `2027-01-03-validate-before-code-9x16` · Narration asset: `public/content/2027-01/W53/2027-01-03_validate-before-code/voiceover.mp3` (recording still required).
 ## Native 3: Validate a SaaS Problem Before You Write the First Line of Code
 
 **Format:** 9:16 · 30–40 seconds · standalone Native  
