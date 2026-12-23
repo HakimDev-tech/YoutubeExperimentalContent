@@ -10,14 +10,14 @@ export const Root: React.FC = () => (
         {Array.from(new Set(month.episodes.map((episode) => episode.week))).map((week) => (
           <Folder key={week} name={week}>
             {month.episodes.filter((episode) => episode.week === week).map((episode) => (
-              <Folder key={episode.id} name={episode.id}>
+              <Folder key={episode.id} name={episode.id.replace(/_/g, "-")}>
                 {episode.formats.map((aspectRatio) => {
                   const dimensions = compositionDimensions(aspectRatio);
                   const formatId = aspectRatio === "16:9" ? "16x9" : "9x16";
                   return (
                     <Composition
                       key={formatId}
-                      id={`${episode.id}-${formatId}`}
+                      id={`${episode.id.replace(/_/g, "-")}-${formatId}`}
                       component={episode.component}
                       durationInFrames={episode.durationInFrames}
                       fps={episode.fps}
