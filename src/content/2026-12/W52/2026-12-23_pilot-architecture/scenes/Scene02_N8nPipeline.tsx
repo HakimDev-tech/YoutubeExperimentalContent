@@ -25,7 +25,7 @@ const Scene: React.FC = () => {
     <AbsoluteFill style={{background: tokens.color.background, color: "#FAFAFA", overflow: "hidden"}}>
       <SpatialGrid/>
       <div style={{position: "absolute", top: 100, left: 40, right: 40, textAlign: "center"}}>
-        <div style={{fontFamily: "JetBrains Mono", color: tokens.color.n8n, letterSpacing: 4, fontSize: 16}}>AUTOMATION PIPELINE / 001</div>
+        <div style={{fontFamily: "JetBrains Mono", color: tokens.color.n8n, letterSpacing: 4, fontSize: 16}}>HAKIMDEV STUDIO / SYSTEMS IN PRACTICE</div>
         <div style={{fontSize: portrait ? 48 : 64, fontWeight: 800, marginTop: 18}}>From event to action</div>
       </div>
       <div style={flow}>
