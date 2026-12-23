@@ -1,0 +1,1 @@
+import React from "react";import {Bloom,EffectComposer} from "@react-three/postprocessing";export const PostFX:React.FC=()=><EffectComposer multisampling={0}><Bloom intensity={.65} luminanceThreshold={.25} luminanceSmoothing={.8} mipmapBlur/></EffectComposer>;
