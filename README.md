@@ -70,7 +70,7 @@ npm run render:ep -- --path="2026-12/W52/2026-12-23_pilot-architecture" --qualit
 npm run render:ep -- --path="2026-12/W52/2026-12-23_pilot-architecture" --quality=master --resolution=4k
 ```
 
-Exports are written to the ignored out/ directory with a date/slug filename and DRAFT or FINAL suffix. The master profile uses H.264, CRF 16, the slow x264 preset, 60 FPS from the episode definition, and 320 kbps audio. The encoder selects a compatible H.264 profile for the chosen pixel format. The 4K option scales the native composition; it does not create additional source detail. For true 4K-native work, register a 3840×2160 format in the episode definition and layout system.
+Exports are written to the ignored out/ directory with a date/slug filename and DRAFT or FINAL suffix. The master profile uses H.264 High, yuv420p, CRF 16, the slow x264 preset, 60 FPS from the episode definition, and 320 kbps audio. The H.264 High profile is explicitly injected into libx264 encoding commands through Remotion's FFmpeg override hook; revalidate this hook when upgrading Remotion. The 4K option scales the native composition; it does not create additional source detail. For true 4K-native work, register a 3840×2160 format in the episode definition and layout system.
 
 ## Episode 01 — The HakimDev Manifesto
 
