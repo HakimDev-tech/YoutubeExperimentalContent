@@ -5,7 +5,7 @@ import {C, Footer, Heading, Kicker, Panel, Tag} from "../../2026-12-28_cutscript
 
 const Scene03_Control: React.FC = () => {
   const f = useCurrentFrame();
-  const knob = interpolate(f, [0, 440], [0.16, 0.34], {extrapolateRight: "clamp"});
+  const knob = interpolate(f, [0, 440], [0.12, 250 / 1850], {extrapolateRight: "clamp"});
   return (
     <AbsoluteFill style={{background: C.bg, color: C.text}}>
       <DirectorCamera easing={easing.smoothCamera} keyframes={[{atFrame: 0, zoom: 1.02}, {atFrame: 240, x: 24, zoom: 1.1}, {atFrame: 479, zoom: 1.02}]}>
