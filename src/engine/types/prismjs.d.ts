@@ -7,8 +7,8 @@ declare module "prismjs" {
     [name: string]: unknown;
   }
   export const languages: {
-    typescript?: Grammar;
-    javascript?: Grammar;
+    typescript: Grammar;
+    javascript: Grammar;
   };
   export function tokenize(text: string, grammar: Grammar): Array<string | Token>;
   const Prism: {
