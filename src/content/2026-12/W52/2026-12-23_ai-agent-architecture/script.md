@@ -43,6 +43,8 @@
 
 **[03:04]** Notice what the model does not control: permissions, retry count, timeout policy, queue identity, or whether a job is allowed to continue. Those are deterministic application rules.
 
+**[03:14]** A retry policy also needs a maximum attempt count, exponential backoff and jitter. Record the error class and attempt number, not only a stack trace. That lets an operator distinguish a dependency outage from a bad request.
+
 **Visual / SFX:** CodeStudio reveals the Zod schema, queue enqueue call, and bounded worker loop in three focused shots. Key clicks at 02:20, 02:43 and 03:04. Camera pushes toward validation and step-limit lines.
 
 ## Act 5 — Engineering rules and outro (03:24–03:52)
