@@ -1,44 +1,55 @@
 # YouTube Experimental Content
 
-A code-driven video production system built with Remotion, React, TypeScript and React Three Fiber.
+A deterministic, modular production system for technical videos, powered by Remotion, TypeScript and React Three Fiber.
 
-## Creative direction
+## Requirements
 
-**Dark Spatial Bento** — dark technical environments, restrained neon accents, glass UI, deterministic motion and spatial data visualizations.
+- Node.js 20+
+- npm 10+
+- Remotion-compatible Chromium dependencies
 
-## Stack
-
-- Remotion 4.0.551 / React 19 / TypeScript
-- React Three Fiber 9 + Three.js
-- Tailwind CSS 3
-- Lucide React
-
-## Getting started
-
-Requires Node.js 20+ and npm.
+## Quick start
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Render
+Studio navigation is organized as **month → ISO week → episode → aspect ratio**. The pilot is registered in December 2026, week 52, and exposes both 16:9 and 9:16 compositions.
+
+## Render pilot
 
 ```bash
-npm run render:intro
-npm run typecheck
+npm run render:pilot
 ```
 
-The intro composition is 1920×1080 at 60 FPS. The vertical composition is registered at 1080×1920 and is intended as the Shorts layout starting point.
+The pilot is 15 seconds at 60 FPS (900 frames). When a valid `voiceover.mp3` is added to the mirrored public asset folder, `calculateMetadata` reads its duration. If the file is absent or unreadable, the composition safely falls back to 15 seconds.
 
-## Architecture rules
+## Generate an episode
 
-1. Every animation is deterministic and derived from Remotion's frame clock.
-2. Keep UI text and interface elements in DOM; use Three.js for spatial depth, geometry and lighting.
-3. Keep scene data separate from reusable visual components.
-4. Use exact, aligned versions for all Remotion packages.
-5. Treat landscape and vertical layouts as separate compositions, not automatic crops.
+```bash
+npm run new:ep -- --slug="mon-sujet" --pillar="n8n" --format="16:9"
+```
 
-## First scene
+Allowed pillars: `web`, `n8n`, `ai`, `product`. Formats: `16:9`, `9:16`, `both`. The CLI computes the local calendar date, ISO week and month; creates the source and mirrored asset directories; writes `index.tsx`, `schema.ts`, `episode.ts`, `script.md`; and updates both month and global registries.
 
-`ChannelIntro` combines a spatial Three.js layer, a procedural grid, animated typography and reusable workflow nodes.
+## Architecture boundaries
+
+- `src/design-system`: shared reusable primitives, technical blocks, 3D and audio components. It must never import from `src/content`.
+- `src/content/YYYY-MM/WXX/YYYY-MM-DD_slug`: all episode-specific code and scripts.
+- `public/content`: exact mirrored hierarchy for voice-over, music, captions and external media.
+- `src/lib`: typed asset paths, animation presets and registries.
+- `scripts`: developer tooling only.
+
+## Quality gates
+
+```bash
+npm run typecheck
+npm run lint
+npm run format:check
+npm run render:pilot
+```
+
+## Determinism & asset policy
+
+Animations must derive from Remotion's frame clock. Avoid wall-clock time, unseeded randomness and external network dependencies in render-critical paths. DOM is preferred for sharp UI and text; R3F is reserved for spatial geometry, particles, lighting and post-processing. Large media files are excluded from Git by default; use Git LFS or object storage if versioning is required. Local fonts and global SFX belong in `public/brand` with license files.
