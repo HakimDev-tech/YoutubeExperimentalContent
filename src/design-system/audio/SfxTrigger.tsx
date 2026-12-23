@@ -1,0 +1,1 @@
+import React from "react";import {Audio,Sequence} from "remotion";export const SfxTrigger:React.FC<{src:string;from:number;durationInFrames?:number}>=({src,from,durationInFrames=90})=><Sequence from={from} durationInFrames={durationInFrames}><Audio src={src} volume={.4}/></Sequence>;
