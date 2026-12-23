@@ -23,6 +23,7 @@ const Scene04_Outcome: React.FC = () => {
           <div style={{marginTop: 30, fontSize: 25, fontWeight: 800}}>What can the user do now that they couldn't do before?</div>
         </Panel>
         <div style={{position: "absolute", left: 78, right: 78, top: 1370, fontSize: 24, color: C.muted}}>Build around the job. Make every feature earn its place.</div>
+        <div style={{position: "absolute", left: 78, right: 78, top: 1450, fontSize: 21, fontWeight: 800, color: C.green}}>COMMENT: What feature shipped without solving the real workflow?</div>
         <div style={{position: "absolute", left: 78, right: 78, bottom: 140, fontSize: 26, fontWeight: 850, color: C.cyan}}>And that's how a feature can work perfectly and still be useless.</div>
         <Footer label="J03 / STANDALONE NATIVE"/>
       </DirectorCamera>
